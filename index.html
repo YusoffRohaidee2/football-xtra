@@ -110,16 +110,6 @@
             </div>
         </div>
 
-        <!-- Tab Navigation Switcher -->
-        <div class="flex items-center bg-brand-card p-1 rounded-xl border border-brand-border">
-            <button onclick="switchTab('livestream')" id="tabBtn-livestream" class="px-4 py-1.5 rounded-lg text-xs font-bold transition bg-cyan-500 text-black shadow">
-                <i class="fa-solid fa-play mr-1.5"></i> Live Stream
-            </button>
-            <button onclick="switchTab('schedule')" id="tabBtn-schedule" class="px-4 py-1.5 rounded-lg text-xs font-bold transition text-gray-400 hover:text-white">
-                <i class="fa-solid fa-calendar-days mr-1.5"></i> Schedule
-            </button>
-        </div>
-
         <div class="hidden sm:flex items-center gap-3">
             <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-semibold">
                 <span class="w-2 h-2 rounded-full bg-red-500 pulse-live"></span>
@@ -128,7 +118,7 @@
         </div>
     </header>
 
-    <!-- TAB 1: LIVE STREAM VIEW -->
+    <!-- LIVE STREAM VIEW -->
     <div id="tabContent-livestream" class="flex-1 flex overflow-hidden">
 
         <!-- Mobile Sidebar Overlay -->
@@ -235,69 +225,61 @@
         </main>
     </div>
 
-    <!-- TAB 2: SCHEDULE VIEW -->
-    <div id="tabContent-schedule" class="flex-1 overflow-y-auto hidden flex flex-col items-center justify-start p-4 md:p-6 bg-brand-dark">
-        <div class="w-full max-w-6xl h-[85vh] rounded-2xl overflow-hidden border border-brand-border shadow-2xl bg-brand-card flex flex-col">
-            <iframe src="https://yusoffrohaidee2.github.io/football-xtra-schedule/" class="w-full h-full border-0 bg-brand-dark" allowfullscreen></iframe>
-        </div>
-    </div>
-
     <!-- Video.js JS Library -->
     <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
 
     <script>
-        // Data Structure for Segments and Channels (Updated with 24 Video.js m3u8 channels)
         const channelsData = {
             seg1: [
-                { id: 'seg1-sky-sports-pl', name: "Sky Sports Premier League", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://stream.bottledesk.net/p/AAxBRQEBc2c/index.m3u8", tag: "Live" },
-                { id: 'seg1-bein-1-asia', name: "beIN Sports 1 Asia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://103.253.74.210:7070/stream/50/index.m3u8", tag: "Live" },
-                { id: 'seg1-bein-2-asia', name: "beIN Sports 2 Asia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://103.253.74.210:7070/stream/51/index.m3u8", tag: "Live" },
-                { id: 'seg1-bein-3-asia', name: "beIN Sports 3 Asia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://103.253.74.210:7070/stream/52/index.m3u8", tag: "Live" },
-                { id: 'seg1-bein-1-arabia', name: "beIN Sports 1 Arabia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://yusftsoreforver.ddns.net/live/ar/qa/bein/bein_sport_1_hd/index.m3u8", tag: "Live" },
-                { id: 'seg1-bein-2-arabia', name: "beIN Sports 2 Arabia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://yusftsoreforver.ddns.net/live/ar/qa/bein/bein_sport_2_hd/index.m3u8", tag: "Live" },
-                { id: 'seg1-bein-3-arabia', name: "beIN Sports 3 Arabia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://yusftsoreforver.ddns.net/live/ar/qa/bein/bein_sport_3_hd/index.m3u8", tag: "Live" },
-                { id: 'seg1-bein-4-arabia', name: "beIN Sports 4 Arabia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://yusftsoreforver.ddns.net/live/ar/qa/bein/bein_sport_4_hd/index.m3u8", tag: "Live" },
-                { id: 'seg1-bein-5-arabia', name: "beIN Sports 5 Arabia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://yusftsoreforver.ddns.net/live/ar/qa/bein/bein_sport_5_hd/index.m3u8", tag: "Live" },
-                { id: 'seg1-bein-6-arabia', name: "beIN Sports 6 Arabia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://yusftsoreforver.ddns.net/live/ar/qa/bein/bein_sport_6_hd/index.m3u8", tag: "Live" },
-                { id: 'seg1-bein-7-arabia', name: "beIN Sports 7 Arabia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://yusftsoreforver.ddns.net/live/ar/qa/bein/bein_sport_7_hd/index.m3u8", tag: "Live" },
-                { id: 'seg1-bein-8-arabia', name: "beIN Sports 8 Arabia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://yusftsoreforver.ddns.net/live/ar/qa/bein/bein_sport_8_hd/index.m3u8", tag: "Live" },
-                { id: 'seg1-bein-9-arabia', name: "beIN Sports 9 Arabia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://yusftsoreforver.ddns.net/live/ar/qa/bein/bein_sport_9_hd/index.m3u8", tag: "Live" },
-                { id: 'seg1-bein-usa', name: "beIN SPORTS USA", type: "m3u8", src: "https://tvsen6.aynaott.com/beinsports/index.m3u8", tag: "Live" },
-                { id: 'seg1-bein-xtra', name: "beIN SPORTS XTRA", type: "m3u8", src: "https://aegis-cloudfront-1.tubi.video/651ee7d3-e75b-4748-be86-422d43ff24b6/playlist.m3u8", tag: "Live" },
+                { id: 'seg1-bein-xtra', name: "beIN SPORTS XTRA", type: "m3u8", src: "https://bein-xtra-bein.amagi.tv/playlist.m3u8", tag: "Live" },
                 { id: 'seg1-bein-xtra-esp', name: "beIN SPORTS XTRA en Español", type: "m3u8", src: "https://bein-esp-xumo.amagi.tv/playlist.m3u8", tag: "Live" },
-                { id: 'seg1-irib-varzesh', name: "IRIB Varzesh", type: "m3u8", src: "https://cp11.adabmedia.com/hls2/varzeshtest.m3u8", tag: "Live" },
-                { id: 'seg1-irib-tv3', name: "IRIB TV3", type: "m3u8", src: "https://cp11.adabmedia.com/hls2/tv3test.m3u8", tag: "Live" },
+                { id: 'seg1-fs1', name: "Fox Sports 1", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8", tag: "Live" },
                 { id: 'seg1-telemundo', name: "Telemundo", type: "m3u8", src: "https://streamer1.nexgen.bz/TELEMUNDO/index.m3u8", tag: "Live" },
-                { id: 'seg1-fs1-s1', name: "Fox Sports 1", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8", tag: "Live" },
-                { id: 'seg1-fs1-s2', name: "Fox Sports 1 (Server 2)", type: "m3u8", src: "https://tvsen7.aynascope.net/foxsports1/index.m3u8", tag: "Live" },
-                { id: 'seg1-fs2', name: "Fox Sports 2", type: "m3u8", src: "https://tvsen7.aynascope.net/foxsports2/index.m3u8", tag: "Live" },
-                { id: 'seg1-jordan-tv', name: "Jordan TV Sport", type: "m3u8", src: "https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8", tag: "Live" },
-                { id: 'seg1-true-pl-4', name: "True Premier Football HD 4", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://103.253.74.210:7070/stream/92/index.m3u8", tag: "Live" }
+                { id: 'seg1-fox-cr', name: "FOX Costa Rica", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://181.78.106.127:5000/play/a009/index.m3u8", tag: "Live" },
+                { id: 'seg1-tudn-mx', name: "TUDN Mexico", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://45.5.118.152:8000/play/a08n/index.m3u8", tag: "Live" },
+                { id: 'seg1-bein-1-arabia', name: "beIN Sports 1 Arabia", type: "m3u8", src: "https://balance.footballii.ir/hls2/bein1.m3u8", tag: "Live" },
+                { id: 'seg1-bein-1-arabia-s2', name: "beIN Sports 1 Arabia (Server 2)", type: "m3u8", src: "https://cp11.adabmedia.com/hls2/bein1.m3u8", tag: "Live" },
+                { id: 'seg1-bein-1-arabia-s3', name: "beIN Sports 1 Arabia (Server 3)", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://dashcloudflare.ddns.net/live/ar/qa/bein/bein_sport_1_hd/index.m3u8", tag: "Live" },
+                { id: 'seg1-bein-2-arabia', name: "beIN Sports 2 Arabia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://dashcloudflare.ddns.net/live/ar/qa/bein/bein_sport_2_hd/index.m3u8", tag: "Live" },
+                { id: 'seg1-bein-3-arabia', name: "beIN Sports 3 Arabia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://dashcloudflare.ddns.net/live/ar/qa/bein/bein_sport_3_hd/index.m3u8", tag: "Live" },
+                { id: 'seg1-bein-4-arabia', name: "beIN Sports 4 Arabia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://dashcloudflare.ddns.net/live/ar/qa/bein/bein_sport_4_hd/index.m3u8", tag: "Live" },
+                { id: 'seg1-bein-5-arabia', name: "beIN Sports 5 Arabia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://dashcloudflare.ddns.net/live/ar/qa/bein/bein_sport_5_hd/index.m3u8", tag: "Live" },
+                { id: 'seg1-bein-6-arabia', name: "beIN Sports 6 Arabia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://dashcloudflare.ddns.net/live/ar/qa/bein/bein_sport_6_hd/index.m3u8", tag: "Live" },
+                { id: 'seg1-jordan-tv-sport', name: "Jordan TV Sport", type: "m3u8", src: "https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8", tag: "Live" },
+                { id: 'seg1-bahrain-sport-1', name: "Bahrain Sport 1", type: "m3u8", src: "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8", tag: "Live" },
+                { id: 'seg1-irib-varzesh', name: "IRIB Varzesh", type: "m3u8", src: "https://cp11.adabmedia.com/hls2/varzeshtest.m3u8", tag: "Live" },
+                { id: 'seg1-irib-tv3', name: "IRIB TV3", type: "m3u8", src: "https://cp11.adabmedia.com/hls2/tv3.m3u8", tag: "Live" },
+                { id: 'seg1-irib-tv3-s2', name: "IRIB TV3 (Server 2)", type: "m3u8", src: "https://cp11.adabmedia.com/hls2/tv3test.m3u8", tag: "Live" },
+                { id: 'seg1-irib-baran', name: "IRIB Baran", type: "m3u8", src: "https://ncdn.telewebion.ir/baran/live/playlist.m3u8", tag: "Live" },
+                { id: 'seg1-setanta-1-ukr', name: "Setanta Sports 1 Ukraine", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://stream.mcquack.net/234/index.m3u8", tag: "Live" },
+                { id: 'seg1-setanta-2-ukr', name: "Setanta Sports 2 Ukraine", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://stream.mcquack.net/235/index.m3u8", tag: "Live" },
+                { id: 'seg1-spotv-prime-kr', name: "SPOTV Prime KR", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://124.222.153.240/kakaotv/get_channel.php?channel=spotv_prime1", tag: "Live" },
+                { id: 'seg1-spotv-prime-2-kr', name: "SPOTV Prime 2 KR", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://124.222.153.240/kakaotv/get_channel.php?channel=spotv_prime2", tag: "Live" },
+                { id: 'seg1-jtbc-sports', name: "JTBC Sports", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://211.110.63.98/jtbc3sports1/_definst_/92EE8BC280FBC3F170429AC55F0234B0E9A288DD1A54804514EA4B2D1D861D79/chunklist_w2059444615.m3u8", tag: "Live" },
+                { id: 'seg1-lequipe', name: "L'Equipe", type: "m3u8", src: "https://dq37unyetkpcz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m04j89j7k5gtp/LEquipe_FR.m3u8", tag: "Live" },
+                { id: 'seg1-lequipe-s2', name: "L'Equipe (Server 2)", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://tv.streambox.fr/live/testlivestream/testlivestream/8.m3u8", tag: "Live" },
+                { id: 'seg1-bein-2-fr', name: "beIN Sports 2 France", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://tv.streambox.fr/live/testlivestream/testlivestream/27.m3u8", tag: "Live" },
+                { id: 'seg1-bein-4-max-fr', name: "beIN Sports 4 MAX France", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://tv.streambox.fr/live/testlivestream/testlivestream/18.m3u8", tag: "Live" },
+                { id: 'seg1-bein-5-max-fr', name: "beIN Sports 5 MAX France", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://tv.streambox.fr/live/testlivestream/testlivestream/19.m3u8", tag: "Live" },
+                { id: 'seg1-win-futbol', name: "Win+ Futbol", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://181.78.12.119:16123/play/ch19/index.m3u8", tag: "Live" },
+                { id: 'seg1-dd-sports', name: "DD Sports", type: "m3u8", src: "https://cdn.pishow.tv/ott/live/1161/master.m3u8", tag: "Live" },
+                { id: 'seg1-futbol-tv', name: "Futbol TV", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://stream3.cinerama.uz/1010/tracks-v1a1/mono.m3u8", tag: "Live" },
+                { id: 'seg1-rai-2-italia', name: "Rai 2 Italia", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://team-tv.co:81/rai2/index.m3u8", tag: "Live" },
+                { id: 'seg1-tnt-sports-chile', name: "TNT Sports Chile", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://205.235.6.29:8000/play/a0xa/index.m3u8", tag: "Live" },
+                { id: 'seg1-tnt-sports-chile-s2', name: "TNT Sports Chile (Server 2)", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://209.45.101.130:8040/play/a03s/index.m3u8", tag: "Live" },
+                { id: 'seg1-espn-premium-arg', name: "ESPN Premium Argentina", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://45.134.141.161:2200/ARG/ESPN_Premium_Argentina_HD/tracks-v1a1/mono.m3u8", tag: "Live" },
+                { id: 'seg1-espn-premium-arg-s2', name: "ESPN Premium Argentina (Server 2)", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/116.m3u8", tag: "Live" },
+                { id: 'seg1-espn-premium-arg-s3', name: "ESPN Premium Argentina (Server 3)", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://158.172.155.130:8000/play/a0ao/index.m3u8", tag: "Live" },
+                { id: 'seg1-espn-brazil', name: "ESPN Brazil", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://181.78.197.59:8000/play/a07z/index.m3u8", tag: "Live" },
+                { id: 'seg1-espn3-brazil', name: "ESPN3 Brazil", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://181.78.197.59:8000/play/a081/index.m3u8", tag: "Live" },
+                { id: 'seg1-espn4-brazil', name: "ESPN4 Brazil", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://181.78.197.59:8000/play/a07n/index.m3u8", tag: "Live" },
+                { id: 'seg1-m4-sport-hungary', name: "M4 Sport Hungary", type: "m3u8", src: "https://allinonereborn2.online/livtest3/stream_proxy.php?url=http://88.212.7.14/live/uatlmvixrr/index.m3u8", tag: "Live" },
+                { id: 'seg1-belarus-5', name: "Belarus 5", type: "m3u8", src: "https://ngtrk.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8", tag: "Live" }
             ]
         };
 
         let currentActiveStream = null;
         let vjsPlayer = null;
-
-        // Switch Tabs Function
-        function switchTab(tabName) {
-            const liveContent = document.getElementById('tabContent-livestream');
-            const schedContent = document.getElementById('tabContent-schedule');
-            const liveBtn = document.getElementById('tabBtn-livestream');
-            const schedBtn = document.getElementById('tabBtn-schedule');
-
-            if (tabName === 'livestream') {
-                liveContent.classList.remove('hidden');
-                schedContent.classList.add('hidden');
-                liveBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition bg-cyan-500 text-black shadow";
-                schedBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition text-gray-400 hover:text-white";
-            } else {
-                liveContent.classList.add('hidden');
-                schedContent.classList.remove('hidden');
-                schedBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition bg-cyan-500 text-black shadow";
-                liveBtn.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition text-gray-400 hover:text-white";
-            }
-        }
 
         // Render Sidebar Channels dynamically
         function renderSidebarChannels() {
@@ -429,3 +411,4 @@
     </script>
 </body>
 </html>
+```[cite: 2]
