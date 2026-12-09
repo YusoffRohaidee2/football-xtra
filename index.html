@@ -90,7 +90,7 @@
 <body class="min-h-screen flex flex-col antialiased">
 
     <!-- Top Bar Header -->
-    <header class="h-16 border-b border-brand-border bg-brand-sidebar/90 backdrop-blur sticky top-0 z-40 px-4 flex items-center justify-between">
+    <header class="h-16 border-b border-brand-border bg-brand-sidebar/90 backdrop-blur sticky top-0 z-40 px-4 flex items-center justify-between gap-2">
         <div class="flex items-center gap-3">
             <!-- Mobile Menu Toggle Button -->
             <button onclick="toggleSidebar()" class="lg:hidden p-2 text-gray-400 hover:text-white rounded-lg hover:bg-brand-card" aria-label="Toggle Navigation Menu">
@@ -110,8 +110,8 @@
             </div>
         </div>
 
-        <div class="hidden sm:flex items-center gap-3">
-            <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-semibold">
+        <div class="flex items-center gap-2 sm:gap-3">
+            <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-semibold">
                 <span class="w-2 h-2 rounded-full bg-red-500 pulse-live"></span>
                 <span>LIVE HUB</span>
             </div>
@@ -129,7 +129,7 @@
 
             <div class="p-4 border-b border-brand-border flex items-center justify-between">
                 <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-400">
-                    <i class="fa-solid fa-layer-group"></i> Channel Categories
+                    <i class="fa-solid fa-layer-group"></i> Leagues & Channels
                 </div>
                 <button onclick="toggleSidebar()" class="lg:hidden text-gray-400 hover:text-white" aria-label="Close Sidebar">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -140,7 +140,7 @@
             <div class="p-3 border-b border-brand-border">
                 <div class="relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                    <input type="text" id="channelSearch" oninput="filterChannels()" placeholder="Search channels or leagues..."
+                    <input type="text" id="channelSearch" oninput="filterChannels()" placeholder="Search channels, teams, leagues..."
                         class="w-full bg-brand-card border border-brand-border rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400 transition">
                 </div>
             </div>
@@ -150,7 +150,7 @@
 
             <div class="p-3 border-t border-brand-border bg-brand-card/50 text-[11px] text-gray-400 flex items-center justify-between">
                 <span class="flex items-center gap-1.5 text-emerald-400">
-                    <i class="fa-solid fa-circle-check text-[10px]"></i> Video.js & Embed Active
+                    <i class="fa-solid fa-circle-check text-[10px]"></i> HLS & iFrame Ready
                 </span>
                 <span class="text-gray-500">v8.10.0</span>
             </div>
@@ -165,7 +165,7 @@
                     <div class="flex items-center gap-2.5">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
                         <h2 id="currentChannelTitle" class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-                            Select a Channel From Any Category To Start Streaming
+                            Select a Channel From Any League To Start Streaming
                         </h2>
                     </div>
                     <div id="channelBadge" class="hidden px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-medium">
@@ -190,13 +190,13 @@
                         </div>
                         <h3 class="text-lg font-bold text-white mb-1">Live Sports Broadcast</h3>
                         <p class="text-xs text-gray-400 max-w-sm">
-                            Open ALL CHANNELS or any league dropdown on the left sidebar to pick a stream.
+                            Open ALL CHANNELS or any league dropdown on the left sidebar to pick a stream and view upcoming fixtures.
                         </p>
                     </div>
                 </div>
 
                 <!-- Player Control Buttons -->
-                <div class="flex items-center justify-between bg-brand-card px-4 py-2.5 rounded-xl border border-brand-border text-xs text-gray-400">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-brand-card px-4 py-2.5 rounded-xl border border-brand-border text-xs text-gray-400">
                     <div class="flex items-center gap-4">
                         <button onclick="refreshCurrentStream()" class="hover:text-cyan-400 flex items-center gap-1.5 transition">
                             <i class="fa-solid fa-rotate-right"></i> Reload Stream
@@ -208,6 +208,22 @@
                     <div class="flex items-center gap-2 text-gray-400">
                         <i class="fa-solid fa-shield-halved text-emerald-400"></i>
                         <span>Video.js HLS & Embed Engine</span>
+                    </div>
+                </div>
+
+                <!-- League Fixture & Broadcast Schedule Card -->
+                <div id="leagueScheduleCard" class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden shadow-lg">
+                    <div class="px-4 py-3 border-b border-brand-border bg-brand-sidebar/70 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-regular fa-calendar-days text-cyan-400"></i>
+                            <h3 id="scheduleLeagueTitle" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white">
+                                Match Schedule & Broadcasters
+                            </h3>
+                        </div>
+                        <span id="scheduleMatchCount" class="text-[11px] text-gray-400 font-mono">Select a league to inspect fixtures</span>
+                    </div>
+                    <div id="leagueScheduleBody" class="p-4 space-y-3 max-h-96 overflow-y-auto text-xs">
+                        <p class="text-gray-400">Click any league dropdown on the sidebar (e.g., Bundesliga, Serie A, Ligue 1, FIFA U-17 World Cup) to view its full match schedule and click broadcaster badges directly to launch the channel.</p>
                     </div>
                 </div>
 
@@ -225,7 +241,10 @@
         function inferStreamType(url) {
             try {
                 const lower = url.toLowerCase();
-                if (lower.includes('.m3u8')) {
+                if (lower.includes('rundle.tv/proxy5.php') || lower.includes('bdixtv24.com') || lower.includes('pages.dev')) {
+                    return 'iframe';
+                }
+                if (lower.includes('.m3u8') || lower.includes('get_channel.php') || lower.includes('live_fullhd')) {
                     return 'm3u8';
                 }
                 return 'iframe';
@@ -236,128 +255,244 @@
         }
 
         /**
-         * Master catalog of provided channels.
-         * Each entry has a unique `key` used for mapping schedule broadcast names and building ALL CHANNELS.
+         * Master catalog of all provided channels (HLS + iFrame Live) using exact provided URLs.
          */
         const masterChannels = {
+            // LIVE EVENT LINKS
+            antenaplay_events: {
+                key: 'antenaplay_events',
+                name: 'AntenaPlay Events',
+                src: 'https://live77cdn2.antenaplay.ro/live2_sport07/live2_sport07_3500k.m3u8',
+                tag: 'Live Event'
+            },
+
+            // INTERNATIONAL
+            uefa_tv: {
+                key: 'uefa_tv',
+                name: 'UEFA.tv 24/7',
+                src: 'https://c.tubi1.apollo.adrise.io/live/uefatv-4qrnoq.m3u8',
+                tag: '24/7'
+            },
             bein_sports_usa: {
                 key: 'bein_sports_usa',
                 name: 'beIN SPORTS USA',
                 src: 'https://tvsen6.aynaott.com/beinsports/index.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
             },
             bein_sports_en_espanol: {
                 key: 'bein_sports_en_espanol',
                 name: 'beIN SPORTS en Español',
                 src: 'https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/101.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
             },
             bein_sports_xtra: {
                 key: 'bein_sports_xtra',
                 name: 'beIN SPORTS XTRA',
                 src: 'https://aegis-cloudfront-1.tubi.video/651ee7d3-e75b-4748-be86-422d43ff24b6/playlist.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
             },
             bein_sports_xtra_en_espanol: {
                 key: 'bein_sports_xtra_en_espanol',
                 name: 'beIN SPORTS XTRA en Español',
                 src: 'https://aegis-cloudfront-1.tubi.video/01f6c149-449b-4248-8bda-2278799205ec/playlist.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
             },
             sky_sports_premier_league: {
                 key: 'sky_sports_premier_league',
                 name: 'Sky Sports Premier League',
                 src: 'https://ameditv.ai.studio/api/proxy?url=http://stream.bottledesk.net/p/AAxBRQEBc2c/index.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
             },
             fox_sports_1: {
                 key: 'fox_sports_1',
                 name: 'Fox Sports 1',
                 src: 'https://ameditv.ai.studio/api/proxy?url=http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8',
-                tag: 'Live'
-            },
-            fox_sports_1_s2: {
-                key: 'fox_sports_1_s2',
-                name: 'Fox Sports 1 (Server 2)',
-                src: 'https://tvsen7.aynascope.net/foxsports1/index.m3u8',
-                tag: 'Server 2'
-            },
-            fox_sports_2: {
-                key: 'fox_sports_2',
-                name: 'Fox Sports 2',
-                src: 'https://tvsen7.aynascope.net/foxsports2/index.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
             },
             espn_usa: {
                 key: 'espn_usa',
                 name: 'ESPN USA',
                 src: 'https://ameditv.ai.studio/api/proxy?url=http://85.237.89.160:9590/usa-s/ESPN-HD/index.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
             },
             espn2_usa: {
                 key: 'espn2_usa',
                 name: 'ESPN2 USA',
                 src: 'https://ameditv.ai.studio/api/proxy?url=http://85.237.89.160:9590/usa-s/ESPN-2-HD/index.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
             },
+            sky_sports_f1: {
+                key: 'sky_sports_f1',
+                name: 'Sky Sports F1',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://stream.bottledesk.net/p/AwZGQwwEZA/index.m3u8',
+                tag: 'HLS'
+            },
+            bbc_one_uk: {
+                key: 'bbc_one_uk',
+                name: 'BBC One UK',
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8',
+                tag: 'HLS'
+            },
+            bbc_two_uk: {
+                key: 'bbc_two_uk',
+                name: 'BBC Two UK',
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_two/live.livx/playlist.m3u8',
+                tag: 'HLS'
+            },
+            tnt_sports_1_hls: {
+                key: 'tnt_sports_1_hls',
+                name: 'TNT Sports 1 (HLS)',
+                src: 'https://tvsen5.aynaott.com/asdfadsf/index.m3u8',
+                tag: 'HLS'
+            },
+
+            // ASIA
+            bein_sports_1_australia: {
+                key: 'bein_sports_1_australia',
+                name: 'beIN SPORTS 1 Australia',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://27.124.71.27/beIN_Sports_1/index.m3u8',
+                tag: 'HLS'
+            },
+            bein_sports_2_australia: {
+                key: 'bein_sports_2_australia',
+                name: 'beIN SPORTS 2 Australia',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://27.124.71.27/beIN_Sports_2/index.m3u8',
+                tag: 'HLS'
+            },
+            bein_sports_3_australia: {
+                key: 'bein_sports_3_australia',
+                name: 'beIN SPORTS 3 Australia',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://27.124.71.27/beIN_Sports_3/index.m3u8',
+                tag: 'HLS'
+            },
+            sukan_plus: {
+                key: 'sukan_plus',
+                name: 'Sukan+',
+                src: 'https://0pnspbp7iq.tenbytecdn.com/live/sukanrtm/playlist.m3u8?md5=d37IcGPjis7vNQ_rIuF7yA&expires=1791181673',
+                tag: 'HLS'
+            },
+            ten_sports_pakistan: {
+                key: 'ten_sports_pakistan',
+                name: 'Ten Sports Pakistan (SPN)',
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://live.msnetworks.net/ten-sports/master.m3u8',
+                tag: 'HLS'
+            },
+            ptv_sports: {
+                key: 'ptv_sports',
+                name: 'PTV Sports',
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://live.msnetworks.net/ptv-sports/master.m3u8',
+                tag: 'HLS'
+            },
+            t_sports: {
+                key: 't_sports',
+                name: 'T-Sports',
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://tvsen5.aynaott.com/TnMn5kZz8/index.m3u8',
+                tag: 'HLS'
+            },
+            a_sports: {
+                key: 'a_sports',
+                name: 'A Sports',
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://live.msnetworks.net/a-sports/master.m3u8',
+                tag: 'HLS'
+            },
+            dd_sports: {
+                key: 'dd_sports',
+                name: 'DD Sports',
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://cdn.pishow.tv/ott/live/1161/master.m3u8',
+                tag: 'HLS'
+            },
+            spotv_korea: {
+                key: 'spotv_korea',
+                name: 'SPOTV Korea',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://124.222.153.240/kakaotv/get_channel.php?channel=spotv',
+                tag: 'HLS'
+            },
+            spotv2_korea: {
+                key: 'spotv2_korea',
+                name: 'SPOTV2 Korea',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://124.222.153.240/kakaotv/get_channel.php?channel=spotv2',
+                tag: 'HLS'
+            },
+            spotv_prime_plus_korea: {
+                key: 'spotv_prime_plus_korea',
+                name: 'SPOTV Prime+ Korea',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://124.222.153.240/kakaotv/get_channel.php?channel=spotv_prime',
+                tag: 'HLS'
+            },
+            spotv_prime_korea: {
+                key: 'spotv_prime_korea',
+                name: 'SPOTV Prime Korea',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://124.222.153.240/kakaotv/get_channel.php?channel=spotv_prime1',
+                tag: 'HLS'
+            },
+            spotv_prime_2_korea: {
+                key: 'spotv_prime_2_korea',
+                name: 'SPOTV Prime 2 Korea',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://124.222.153.240/kakaotv/get_channel.php?channel=spotv_prime2',
+                tag: 'HLS'
+            },
+
+            // THE AMERICAS
             telemundo: {
                 key: 'telemundo',
                 name: 'Telemundo',
-                src: 'https://streamer1.nexgen.bz/TELEMUNDO/index.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://streamer1.nexgen.bz/TELEMUNDO/index.m3u8',
+                tag: 'HLS'
             },
             nbc_universo: {
                 key: 'nbc_universo',
                 name: 'NBC Universo',
                 src: 'https://tv.topmediatv.net:25463/live/TopMediaWeb/bOteTR8ED1/88.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
             },
             espn_brazil: {
                 key: 'espn_brazil',
                 name: 'ESPN Brazil',
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://cdn-rj.satlabscloud.com.br/ESPN_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://cdn-rj.satlabscloud.com.br/ESPN_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx',
+                tag: 'HLS'
             },
             espn2_brazil: {
                 key: 'espn2_brazil',
                 name: 'ESPN2 Brazil',
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://streaming.sattvgo.com.br/ESPN2_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://streaming.sattvgo.com.br/ESPN2_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx',
+                tag: 'HLS'
             },
             espn3_brazil: {
                 key: 'espn3_brazil',
                 name: 'ESPN3 Brazil',
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://cdn-rj.satlabscloud.com.br/ESPN3_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://cdn-rj.satlabscloud.com.br/ESPN3_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx',
+                tag: 'HLS'
             },
             espn4_brazil: {
                 key: 'espn4_brazil',
                 name: 'ESPN4 Brazil',
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://cdn-sp1.satlabscloud.com.br/ESPN4_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://cdn-sp1.satlabscloud.com.br/ESPN4_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx',
+                tag: 'HLS'
             },
             espn5_brazil: {
                 key: 'espn5_brazil',
                 name: 'ESPN5 Brazil',
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://sulcatel.satlabscloud.com.br/FOX_SPORTS_2/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://sulcatel.satlabscloud.com.br/FOX_SPORTS_2/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx',
+                tag: 'HLS'
             },
             espn6_brazil: {
                 key: 'espn6_brazil',
                 name: 'ESPN6 Brazil',
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://novanetwork.satlabscloud.com.br/ESPN_EXTRA_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://novanetwork.satlabscloud.com.br/ESPN_EXTRA_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx',
+                tag: 'HLS'
             },
+
+            // EUROPE & RUSSIA
             lequipe: {
                 key: 'lequipe',
                 name: "L'Equipe",
                 src: 'https://dq37unyetkpcz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m04j89j7k5gtp/LEquipe_FR.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
             },
             lequipe_s2: {
                 key: 'lequipe_s2',
                 name: "L'Equipe (Server 2)",
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://r.eu.cdn-redge.media/livehls/oeu/mt/live/l_equipe/live.livx/playlist.m3u8',
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://r.eu.cdn-redge.media/livehls/oeu/mt/live/l_equipe/live.livx/playlist.m3u8',
                 tag: 'Server 2'
             },
             lequipe_s3: {
@@ -370,349 +505,577 @@
                 key: 'bein_sports_2_france',
                 name: 'beIN SPORTS 2 France',
                 src: 'https://ameditv.ai.studio/api/proxy?url=http://tv.streambox.fr/live/testlivestream/testlivestream/27.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
             },
             bein_sports_3_france: {
                 key: 'bein_sports_3_france',
                 name: 'beIN SPORTS 3 France',
                 src: 'https://ameditv.ai.studio/api/proxy?url=http://tv.streambox.fr/live/testlivestream/testlivestream/28.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
             },
             bein_sports_4_max_france: {
                 key: 'bein_sports_4_max_france',
                 name: 'beIN SPORTS 4 MAX France',
                 src: 'https://ameditv.ai.studio/api/proxy?url=http://tv.streambox.fr/live/testlivestream/testlivestream/18.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
             },
             bein_sports_5_max_france: {
                 key: 'bein_sports_5_max_france',
                 name: 'beIN SPORTS 5 MAX France',
                 src: 'https://ameditv.ai.studio/api/proxy?url=http://tv.streambox.fr/live/testlivestream/testlivestream/19.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
+            },
+            rmc_sport_1: {
+                key: 'rmc_sport_1',
+                name: 'RMC Sport 1',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://tv.streambox.fr/live/testlivestream/testlivestream/25.m3u8',
+                tag: 'HLS'
+            },
+            canal_plus_sport_360_fr: {
+                key: 'canal_plus_sport_360_fr',
+                name: 'Canal+ Sport 360 FR',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://tv.streambox.fr/live/testlivestream/testlivestream/24.m3u8',
+                tag: 'HLS'
+            },
+            canal_plus_sport_fr: {
+                key: 'canal_plus_sport_fr',
+                name: 'Canal+ Sport FR',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://tv.streambox.fr/live/testlivestream/testlivestream/31.m3u8',
+                tag: 'HLS'
+            },
+            canal_plus_foot_fr: {
+                key: 'canal_plus_foot_fr',
+                name: 'Canal+ Foot FR',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://tv.streambox.fr/live/testlivestream/testlivestream/32.m3u8',
+                tag: 'HLS'
             },
             servus_tv_austria: {
                 key: 'servus_tv_austria',
                 name: 'Servus TV Austria',
                 src: 'https://s6.hopslan.com/servuz1/index.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
+            },
+            zor_tv: {
+                key: 'zor_tv',
+                name: "Z'Or TV",
+                src: 'https://stream8.cinerama.uz/1016/index.m3u8',
+                tag: 'HLS'
+            },
+            viju_plus_sport: {
+                key: 'viju_plus_sport',
+                name: 'Viju+ Sport',
+                src: 'https://stream8.cinerama.uz/1229/tracks-v1a1/mono.m3u8',
+                tag: 'HLS'
+            },
+            sport1_germany: {
+                key: 'sport1_germany',
+                name: 'Sport1 Germany',
+                src: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/sport1/live.livx/playlist.m3u8',
+                tag: 'HLS'
             },
             zdf_de: {
                 key: 'zdf_de',
                 name: 'ZDF DE',
                 src: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/zdf/live.livx/playlist.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
+            },
+            orf_sport_plus_austria: {
+                key: 'orf_sport_plus_austria',
+                name: 'ORF Sport Plus/+ Austria',
+                src: 'https://test02.mdn.ors.at/orf/orfs/qxa/manifest.m3u8',
+                tag: 'HLS'
             },
             sport_tv_belarus: {
                 key: 'sport_tv_belarus',
                 name: 'Sport TV Belarus',
                 src: 'https://ameditv.ai.studio/api/proxy?url=http://media1.skifnet.by/sporttv/index.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
+            },
+            france_2: {
+                key: 'france_2',
+                name: 'France 2',
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_2/live.livx/playlist.m3u8',
+                tag: 'HLS'
+            },
+            france_3: {
+                key: 'france_3',
+                name: 'France 3',
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_3/live.livx/playlist.m3u8',
+                tag: 'HLS'
+            },
+            france_4: {
+                key: 'france_4',
+                name: 'France 4',
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_4/live.livx/playlist.m3u8',
+                tag: 'HLS'
+            },
+            belarus_5: {
+                key: 'belarus_5',
+                name: 'Belarus 5',
+                src: 'https://ngtrk.dc.beltelecom.by/ngtrk/smil:belarus5.smil/playlist.m3u8',
+                tag: 'HLS'
+            },
+            rai_1_it: {
+                key: 'rai_1_it',
+                name: 'Rai 1 IT',
+                src: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rai_uno/live.livx/playlist.m3u8',
+                tag: 'HLS'
             },
             rai_2_it: {
                 key: 'rai_2_it',
                 name: 'Rai 2 IT',
                 src: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rai_due/live.livx/playlist.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
+            },
+            rai_3_it: {
+                key: 'rai_3_it',
+                name: 'Rai 3 IT',
+                src: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rai_tre/live.livx/playlist.m3u8',
+                tag: 'HLS'
+            },
+            canal_plus_sport_sk: {
+                key: 'canal_plus_sport_sk',
+                name: 'Canal+ Sport SK',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-canal-plus-sport/live_fullhd?offsetSeconds=0',
+                tag: 'HLS'
+            },
+            canal_plus_sport_2_sk: {
+                key: 'canal_plus_sport_2_sk',
+                name: 'Canal+ Sport 2 SK',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-canal-plus-sport2/live_fullhd?offsetSeconds=0',
+                tag: 'HLS'
+            },
+            canal_plus_sport_3_sk: {
+                key: 'canal_plus_sport_3_sk',
+                name: 'Canal+ Sport 3 SK',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-canal-plus-sport3/live_fullhd?offsetSeconds=0',
+                tag: 'HLS'
+            },
+            canal_plus_sport_4_sk: {
+                key: 'canal_plus_sport_4_sk',
+                name: 'Canal+ Sport 4 SK',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-canal-plus-sport4/live_fullhd?offsetSeconds=0',
+                tag: 'HLS'
+            },
+            canal_plus_sport_5_sk: {
+                key: 'canal_plus_sport_5_sk',
+                name: 'Canal+ Sport 5 SK',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-canal-plus-sport5/live_fullhd?offsetSeconds=0',
+                tag: 'HLS'
+            },
+            canal_plus_sport_6_sk: {
+                key: 'canal_plus_sport_6_sk',
+                name: 'Canal+ Sport 6 SK',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-canal-plus-sport6/live_fullhd?offsetSeconds=0',
+                tag: 'HLS'
+            },
+            canal_plus_sport_7_sk: {
+                key: 'canal_plus_sport_7_sk',
+                name: 'Canal+ Sport 7 SK',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-canal-plus-sport7/live_fullhd?offsetSeconds=0',
+                tag: 'HLS'
+            },
+            canal_plus_sport_8_sk: {
+                key: 'canal_plus_sport_8_sk',
+                name: 'Canal+ Sport 8 SK',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://rpprod.hbbtv.cdn.cra.cz:8080/hbbTV/cme-sk-canal-plus-sport8/live_fullhd?offsetSeconds=0',
+                tag: 'HLS'
             },
             prima_sport_1: {
                 key: 'prima_sport_1',
                 name: 'Prima Sport 1',
                 src: 'https://rundle.tv/proxy5.php?src=https%3A%2F%2Firon1.xn--x2rw19a.space%2Fpuk1%2Fusergenrx0cir27aq-got.htm',
-                tag: 'Live'
+                tag: 'Embed'
             },
             prima_sport_2: {
                 key: 'prima_sport_2',
                 name: 'Prima Sport 2',
                 src: 'https://rundle.tv/proxy5.php?src=https%3A%2F%2Firon1.xn--x2rw19a.space%2Fpuk2%2Fusergenrnd0clv03fyt-got.htm',
-                tag: 'Live'
+                tag: 'Embed'
             },
             prima_sport_3: {
                 key: 'prima_sport_3',
                 name: 'Prima Sport 3',
                 src: 'https://rundle.tv/proxy5.php?src=https%3A%2F%2Firon1.xn--x2rw19a.space%2Fpuk3%2Fusergenrx4t0l8sybkr-got.htm',
-                tag: 'Live'
+                tag: 'Embed'
             },
+            prima_sport_4: {
+                key: 'prima_sport_4',
+                name: 'Prima Sport 4',
+                src: 'https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fpuk4%2Fusergendx3j2x4tqrnd-got.htm',
+                tag: 'Embed'
+            },
+            prima_sport_5: {
+                key: 'prima_sport_5',
+                name: 'Prima Sport 5',
+                src: 'https://rundle.tv/proxy5.php?src=https%3A%2F%2Fpulse1.sanseny001.shop%2Fpuk5%2Fusergen0grnd8l2y6gw-got.htm',
+                tag: 'Embed'
+            },
+            futbol_tv: {
+                key: 'futbol_tv',
+                name: 'Futbol TV',
+                src: 'https://stream3.cinerama.uz/1010/index.m3u8',
+                tag: 'HLS'
+            },
+
+            // MENA
             bein_sports_1_arabia: {
                 key: 'bein_sports_1_arabia',
                 name: 'beIN SPORTS 1 Arabia',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/bein/bein_sport_1_hd/index.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://balance.footballii.ir/hls2/bein1.m3u8',
+                tag: 'HLS'
             },
             bein_sports_1_arabia_s2: {
                 key: 'bein_sports_1_arabia_s2',
                 name: 'beIN SPORTS 1 Arabia (Server 2)',
-                src: 'https://balance.footballii.ir/hls2/bein1.m3u8',
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://edge22.776740.ir.cdn.ir/hls2/bein1.m3u8',
                 tag: 'Server 2'
             },
             bein_sports_1_arabia_s3: {
                 key: 'bein_sports_1_arabia_s3',
                 name: 'beIN SPORTS 1 Arabia (Server 3)',
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://edge22.776740.ir.cdn.ir/hls2/bein1.m3u8',
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://2cdn.syria-player.info/proxy.php?stream=live/bein1.m3u8',
                 tag: 'Server 3'
             },
             bein_sports_2_arabia: {
                 key: 'bein_sports_2_arabia',
                 name: 'beIN SPORTS 2 Arabia',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/bein/bein_sport_2_hd/index.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://2cdn.syria-player.info/proxy.php?stream=live/bein2.m3u8',
+                tag: 'HLS'
             },
             bein_sports_3_arabia: {
                 key: 'bein_sports_3_arabia',
                 name: 'beIN SPORTS 3 Arabia',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/bein/bein_sport_3_hd/index.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://2cdn.syria-player.info/proxy.php?stream=live/bein3.m3u8',
+                tag: 'HLS'
             },
             bein_sports_4_arabia: {
                 key: 'bein_sports_4_arabia',
                 name: 'beIN SPORTS 4 Arabia',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/bein/bein_sport_4_hd/index.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://2cdn.syria-player.info/proxy.php?stream=live/bein4.m3u8',
+                tag: 'HLS'
             },
             bein_sports_5_arabia: {
                 key: 'bein_sports_5_arabia',
                 name: 'beIN SPORTS 5 Arabia',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/bein/bein_sport_5_hd/index.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://2cdn.syria-player.info/proxy.php?stream=live/bein5.m3u8',
+                tag: 'HLS'
             },
             bein_sports_6_arabia: {
                 key: 'bein_sports_6_arabia',
                 name: 'beIN SPORTS 6 Arabia',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/bein/bein_sport_6_hd/index.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://2cdn.syria-player.info/proxy.php?stream=live/bein6.m3u8',
+                tag: 'HLS'
             },
             bein_sports_7_arabia: {
                 key: 'bein_sports_7_arabia',
                 name: 'beIN SPORTS 7 Arabia',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/bein/bein_sport_7_hd/index.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://2cdn.syria-player.info/proxy.php?stream=live/bein7.m3u8',
+                tag: 'HLS'
             },
             bein_sports_8_arabia: {
                 key: 'bein_sports_8_arabia',
                 name: 'beIN SPORTS 8 Arabia',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/bein/bein_sport_8_hd/index.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://2cdn.syria-player.info/proxy.php?stream=live/bein8.m3u8',
+                tag: 'HLS'
             },
-            bein_sports_9_arabia: {
-                key: 'bein_sports_9_arabia',
-                name: 'beIN SPORTS 9 Arabia',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/bein/bein_sport_9_hd/index.m3u8',
-                tag: 'Live'
-            },
-            alwan_arriyaidiya_1: {
-                key: 'alwan_arriyaidiya_1',
-                name: 'Alwan Arriyaidiya 1',
-                src: 'https://183.giatvcdn.com/giatv/giatv-avasporttestkrdtv4/avasporttestkrdtv4/chunks.m3u8',
-                tag: 'Live'
+            ava_sport_2: {
+                key: 'ava_sport_2',
+                name: 'AVA Sport 2',
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://185.95.184.33:25461/live/11787/2486/4690.m3u8',
+                tag: 'HLS'
             },
             nrt_sport: {
                 key: 'nrt_sport',
                 name: 'NRT Sport',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ku/ku/unit/nrt_sport/index.m3u8',
-                tag: 'Live'
-            },
-            falcone_1: {
-                key: 'falcone_1',
-                name: 'Falcone 1',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ku/ku/unit/falcone_1/index.m3u8',
-                tag: 'Live'
-            },
-            falcone_2: {
-                key: 'falcone_2',
-                name: 'Falcone 2',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ku/ku/unit/falcone_2/index.m3u8',
-                tag: 'Live'
-            },
-            aso_sport: {
-                key: 'aso_sport',
-                name: 'Aso Sport',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ku/ku/unit/aso_sport/index.m3u8',
-                tag: 'Live'
+                src: 'https://ameditv.ai.studio/api/proxy?url=http://185.95.184.33:25461/live/11787/2486/167.m3u8',
+                tag: 'HLS'
             },
             al_fajer_tv: {
                 key: 'al_fajer_tv',
                 name: 'Al-Fajer TV',
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://edge22.358598.ir.cdn.ir/hls2/ozfest.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://e.siar.us/live/ozfest.m3u8',
+                tag: 'HLS'
             },
-            alkass_1: {
-                key: 'alkass_1',
-                name: 'Al-Kass 1',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/alkass/alkass_1/index.m3u8',
-                tag: 'Live'
+            jordan_tv_sport: {
+                key: 'jordan_tv_sport',
+                name: 'Jordan TV Sport',
+                src: 'https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8',
+                tag: 'HLS'
             },
-            alkass_2: {
-                key: 'alkass_2',
-                name: 'Al-Kass 2',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/alkass/alkass_2/index.m3u8',
-                tag: 'Live'
+            bahrain_sport_1: {
+                key: 'bahrain_sport_1',
+                name: 'Bahrain Sport 1',
+                src: 'https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8',
+                tag: 'HLS'
             },
-            alkass_3: {
-                key: 'alkass_3',
-                name: 'Al-Kass 3',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/alkass/alkass_3/index.m3u8',
-                tag: 'Live'
+            bahrain_sport_2: {
+                key: 'bahrain_sport_2',
+                name: 'Bahrain Sport 2',
+                src: 'https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8',
+                tag: 'HLS'
             },
-            alkass_4: {
-                key: 'alkass_4',
-                name: 'Al-Kass 4',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/alkass/alkass_4/index.m3u8',
-                tag: 'Live'
+            ktv_sport: {
+                key: 'ktv_sport',
+                name: 'KTV Sport',
+                src: 'https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8',
+                tag: 'HLS'
             },
-            alkass_5: {
-                key: 'alkass_5',
-                name: 'Al-Kass 5',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/alkass/alkass_5/index.m3u8',
-                tag: 'Live'
+            ktv_sport_plus: {
+                key: 'ktv_sport_plus',
+                name: 'KTV Sport Plus/+',
+                src: 'https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8',
+                tag: 'HLS'
             },
-            alkass_6: {
-                key: 'alkass_6',
-                name: 'Al-Kass 6',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/alkass/alkass_6/index.m3u8',
-                tag: 'Live'
-            },
-            alkass_7: {
-                key: 'alkass_7',
-                name: 'Al-Kass 7',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/alkass/alkass_7/index.m3u8',
-                tag: 'Live'
-            },
-            alkass_8: {
-                key: 'alkass_8',
-                name: 'Al-Kass 8',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/alkass/alkass_8/index.m3u8',
-                tag: 'Live'
-            },
-            alkass_9: {
-                key: 'alkass_9',
-                name: 'Al-Kass 9',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/alkass/alkass_9/index.m3u8',
-                tag: 'Live'
-            },
-            alkass_10: {
-                key: 'alkass_10',
-                name: 'Al-Kass 10',
-                src: 'https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/qa/alkass/alkass_10/index.m3u8',
-                tag: 'Live'
+            sharjah_sports: {
+                key: 'sharjah_sports',
+                name: 'Sharjah Sports',
+                src: 'https://svs.itworkscdn.net/smc4sportslive/smc4tv.smil/playlist.m3u8',
+                tag: 'HLS'
             },
             gold_5_israel: {
                 key: 'gold_5_israel',
                 name: '5Gold Israel',
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_gold/live.livx/playlist.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_gold/live.livx/playlist.m3u8',
+                tag: 'HLS'
             },
             live_5_israel: {
                 key: 'live_5_israel',
                 name: '5Live Israel',
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_live/live.livx/playlist.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_live/live.livx/playlist.m3u8',
+                tag: 'HLS'
             },
             max_5_israel: {
                 key: 'max_5_israel',
                 name: '5Max Israel',
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_max/live.livx/playlist.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_max/live.livx/playlist.m3u8',
+                tag: 'HLS'
             },
             plus_5_israel: {
                 key: 'plus_5_israel',
                 name: '5Plus Israel',
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_plus/live.livx/playlist.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_plus/live.livx/playlist.m3u8',
+                tag: 'HLS'
             },
             sport_5_israel: {
                 key: 'sport_5_israel',
                 name: '5Sport Israel',
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5/live.livx/playlist.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5/live.livx/playlist.m3u8',
+                tag: 'HLS'
             },
             sport_5_4k_israel: {
                 key: 'sport_5_4k_israel',
                 name: '5Sport4K Israel',
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_4k_avc/live.livx/playlist.m3u8',
-                tag: '4K Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_4k_avc/live.livx/playlist.m3u8',
+                tag: '4K HLS'
             },
             stars_5_israel: {
                 key: 'stars_5_israel',
                 name: '5Stars Israel',
-                src: 'https://ameditv.ai.studio/api/proxy?url=https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_starz/live.livx/playlist.m3u8',
-                tag: 'Live'
+                src: 'https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_starz/live.livx/playlist.m3u8',
+                tag: 'HLS'
             },
-            irib_varzesh: {
-                key: 'irib_varzesh',
-                name: 'IRIB Varzesh',
-                src: 'https://edge22.776740.ir.cdn.ir/hls2/varzeshtest.m3u8',
-                tag: 'Live'
+            al_iraqiya_sport: {
+                key: 'al_iraqiya_sport',
+                name: 'Al Iraqiya Sport',
+                src: 'https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8',
+                tag: 'HLS'
             },
             a_spor_tr: {
                 key: 'a_spor_tr',
                 name: 'A Spor TR',
                 src: 'https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8',
-                tag: 'Live'
+                tag: 'HLS'
             },
-            tnt_sports_1_s1: {
-                key: 'tnt_sports_1_s1',
-                name: 'TNT Sports 1',
-                src: 'https://allrounder3-0.pages.dev/cricket/tnt',
-                tag: 'Live'
+            tv2_algeria: {
+                key: 'tv2_algeria',
+                name: 'TV2 Algeria',
+                src: 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/canal_algerie/live.livx/playlist.m3u8',
+                tag: 'HLS'
             },
-            tnt_sports_1_s2: {
-                key: 'tnt_sports_1_s2',
-                name: 'TNT Sports 1 (Server 2)',
-                src: 'https://ollinone.pages.dev/tnt1',
+
+            // PERSIAN
+            irib_tv3: {
+                key: 'irib_tv3',
+                name: 'IRIB TV3',
+                src: 'https://edge22.776740.ir.cdn.ir/hls2/tv3.m3u8',
+                tag: 'HLS'
+            },
+            irib_tv3_s2: {
+                key: 'irib_tv3_s2',
+                name: 'IRIB TV3 (Server 2)',
+                src: 'https://edge22.776740.ir.cdn.ir/hls2/tv3test.m3u8',
                 tag: 'Server 2'
             },
-            tnt_sports_1_s3: {
-                key: 'tnt_sports_1_s3',
-                name: 'TNT Sports 1 (Server 3)',
+            irib_baran: {
+                key: 'irib_baran',
+                name: 'IRIB Baran',
+                src: 'https://ncdn.telewebion.ir/baran/live/playlist.m3u8',
+                tag: 'HLS'
+            },
+            irib_varzesh: {
+                key: 'irib_varzesh',
+                name: 'IRIB Varzesh',
+                src: 'https://edge22.776740.ir.cdn.ir/hls2/varzeshtest.m3u8',
+                tag: 'HLS'
+            },
+            irib_tabarestan: {
+                key: 'irib_tabarestan',
+                name: 'IRIB Tabarestan',
+                src: 'https://ncdn.telewebion.ir/tabarestan/live/playlist.m3u8',
+                tag: 'HLS'
+            },
+
+            // IFRAME LIVE CHANNELS
+            tnt_sports_1_iframe_1: {
+                key: 'tnt_sports_1_iframe_1',
+                name: 'TNT Sports 1 (iFrame)',
+                src: 'https://allrounder3-0.pages.dev/cricket/tnt',
+                tag: 'iFrame S1'
+            },
+            tnt_sports_1_iframe_2: {
+                key: 'tnt_sports_1_iframe_2',
+                name: 'TNT Sports 1 (iFrame S2)',
+                src: 'https://ollinone.pages.dev/tnt1',
+                tag: 'iFrame S2'
+            },
+            tnt_sports_1_iframe_3: {
+                key: 'tnt_sports_1_iframe_3',
+                name: 'TNT Sports 1 (iFrame S3)',
                 src: 'https://brswerplayer.pages.dev/eeraplayer?id=TNT',
-                tag: 'Server 3'
+                tag: 'iFrame S3'
             },
             tnt_sports_2: {
                 key: 'tnt_sports_2',
                 name: 'TNT Sports 2',
                 src: 'https://brswerplayer.pages.dev/eeraplayer?id=TNT2',
-                tag: 'Live'
+                tag: 'iFrame'
             },
             tnt_sports_3_s1: {
                 key: 'tnt_sports_3_s1',
                 name: 'TNT Sports 3',
                 src: 'https://ollinone.pages.dev/tnt3',
-                tag: 'Live'
+                tag: 'iFrame S1'
             },
             tnt_sports_3_s2: {
                 key: 'tnt_sports_3_s2',
                 name: 'TNT Sports 3 (Server 2)',
                 src: 'https://brswerplayer.pages.dev/eeraplayer?id=TNT3',
-                tag: 'Server 2'
+                tag: 'iFrame S2'
+            },
+            tnt_sports_4_s1: {
+                key: 'tnt_sports_4_s1',
+                name: 'TNT Sports 4',
+                src: 'https://ollinone.pages.dev/tnt4',
+                tag: 'iFrame S1'
+            },
+            tnt_sports_4_s2: {
+                key: 'tnt_sports_4_s2',
+                name: 'TNT Sports 4 (Server 2)',
+                src: 'https://brswerplayer.pages.dev/eeraplayer?id=TNT4',
+                tag: 'iFrame S2'
             },
             match_tv: {
                 key: 'match_tv',
                 name: 'Match! TV',
                 src: 'https://bdixtv24.com/tv2.php?id=https://video.beeline.tv/live/d/channel317.isml/manifest-stb.mpd?%7CdrmScheme=clearkey&drmLicense=5e1c798b16d24dc8cbfc7819abf77b4d:4ba5d9aeba2239b425d1cf7b45474333',
-                tag: 'Live'
+                tag: 'iFrame DRM'
+            },
+            match_arena: {
+                key: 'match_arena',
+                name: 'Match! Arena',
+                src: 'https://bdixtv24.com/tv2.php?id=https://video.beeline.tv/live/d/channel512.isml/manifest-stb.mpd?%7CdrmScheme=clearkey&drmLicense=9839b170b4fc384f243bffd8929b71a2:34cdd6f3e1bf6a9f9d54e9165abf8c09',
+                tag: 'iFrame DRM'
             },
             match_football_1: {
                 key: 'match_football_1',
                 name: 'Match! Football 1',
                 src: 'https://bdixtv24.com/tv2.php?id=https://video.beeline.tv/live/d/channel319.isml/manifest-stb.mpd?%7CdrmScheme=clearkey&drmLicense=9145a6e0f778e61866f573d4944dd533:d02173d40515fea5c83944f21d0f3114',
-                tag: 'Live'
+                tag: 'iFrame DRM'
             },
             match_football_2: {
                 key: 'match_football_2',
                 name: 'Match! Football 2',
                 src: 'https://bdixtv24.com/tv2.php?id=https://video.beeline.tv/live/d/channel320.isml/manifest-stb.mpd?%7CdrmScheme=clearkey&drmLicense=ce7cf9b28d1a8d874accebc44d7e1fcd:cda18d4d20abd5cc778315abe277feb9',
-                tag: 'Live'
+                tag: 'iFrame DRM'
             },
             match_football_3: {
                 key: 'match_football_3',
                 name: 'Match! Football 3',
                 src: 'https://bdixtv24.com/tv2.php?id=https://video.beeline.tv/live/d/channel321.isml/manifest-stb.mpd?%7CdrmScheme=clearkey&drmLicense=6cfb55b12aaa9df1626a8adaa4f26329:84486e2e8e5fdee2ef8240019923078c',
-                tag: 'Live'
+                tag: 'iFrame DRM'
             },
             match_premier: {
                 key: 'match_premier',
                 name: 'Match! Premier',
                 src: 'https://bdixtv24.com/tv2.php?id=https://video.beeline.tv/live/d/channel318.isml/manifest-stb.mpd?%7CdrmScheme=clearkey&drmLicense=2bb7b314771ed5eeddd8f44a9aa42740:01f2a8f11bd891655a752c1749f478ec',
-                tag: 'Live'
+                tag: 'iFrame DRM'
+            },
+            real_madrid_tv: {
+                key: 'real_madrid_tv',
+                name: 'Real Madrid TV Espanol',
+                src: 'https://bdixtv24.com/tv2.php?id=https://cache07.zapitv.com/live/eds_c2/real_madrid_tv_hd/dash_live_ez/real_madrid_tv_hd.mpd?%7CdrmScheme=clearkey&drmLicense=d02d668629134c34a699bd2ee7c5c532:cc7186c30eeafffe02c26ffab0bf61e2',
+                tag: 'iFrame DRM'
+            },
+            tve_la_1: {
+                key: 'tve_la_1',
+                name: 'TVE La 1',
+                src: 'https://bdixtv24.com/tv2.php?id=https://cache07.zapitv.com/live/eds_c2/la1_4k/dash_live_ez/la1_4k.mpd?%7CdrmScheme=clearkey&drmLicense=47cc7264dc314b589e687be2e4d3be59:f61d992a078161b377909c8bf35c5910',
+                tag: 'iFrame DRM'
+            },
+            tve_la_2: {
+                key: 'tve_la_2',
+                name: 'TVE La 2',
+                src: 'https://bdixtv24.com/tv2.php?id=https://cache07.zapitv.com/live/eds_c2/la_2/dash_live_ez/la_2.mpd?%7CdrmScheme=clearkey&drmLicense=5b04f8cab6ec450ca1192ca2ebe401dd:2cc27523867f8a70bf5f9a7bccdd08b7',
+                tag: 'iFrame DRM'
+            },
+            mewatch_event_1: {
+                key: 'mewatch_event_1',
+                name: 'MeWatch Live Event 1',
+                src: 'https://bdixtv24.com/tv2.php?id=https://ls-mp02stg.eo-edgefunctions7.com/out/v1/3170252e3fb0453085f2f4b0f8401a6b/manifest.mpd?%7CdrmScheme=clearkey&drmLicense=60dc08aae52f4c0b806a8e43f24a12c8:30d5b579966d822b215ec51a91d8a271',
+                tag: 'iFrame DRM'
+            },
+            mewatch_event_2: {
+                key: 'mewatch_event_2',
+                name: 'MeWatch Live Event 2',
+                src: 'https://bdixtv24.com/tv2.php?id=https://ls-mp02stg.eo-edgefunctions7.com/out/v1/cc0fc82e76cb4e0093e81695284af443/manifest.mpd?%7CdrmScheme=clearkey&drmLicense=d418f733ed224f9bb9c2b1589db22a20:6ed6fe26daa4b926810869ff60254ebb',
+                tag: 'iFrame DRM'
+            },
+            mewatch_event_6_acl2: {
+                key: 'mewatch_event_6_acl2',
+                name: 'MeWatch Live Event 6 (ACL Two)',
+                src: 'https://bdixtv24.com/tv2.php?id=https://tglmp01.akamaized.net/out/v1/c404d0cfb23e4b1c89d4f6325e92a4e9/manifest.mpd?%7CdrmScheme=clearkey&drmLicense=6658250dab6d496e80df5a28ffaa8100:7d144b673921e434609eb9354e445092',
+                tag: 'iFrame DRM'
+            },
+            mewatch_spl_ch01: {
+                key: 'mewatch_spl_ch01',
+                name: 'MeWatch Live SPL CH01',
+                src: 'https://bdixtv24.com/tv2.php?id=https://tglmp04.akamaized.net/out/v1/6ec3ff8c3b5649249f9c8a6e2651195a/manifest.mpd?%7CdrmScheme=clearkey&drmLicense=f5158194cc4044e699d0df01772f2212:072e611a383a2d1e3d4d8ea19e016a71',
+                tag: 'iFrame DRM'
+            },
+            mewatch_spl_ch02: {
+                key: 'mewatch_spl_ch02',
+                name: 'MeWatch Live SPL CH02',
+                src: 'https://bdixtv24.com/tv2.php?id=https://tglmp02.akamaized.net/out/v1/06bffdc183074130a6faf73d04502eaa/manifest.mpd?%7CdrmScheme=clearkey&drmLicense=deb6c84db4dc4578bdaa61e965b3424c:b2e6fff24da67654af548fe61aa6bd5a',
+                tag: 'iFrame DRM'
+            },
+            arena_sport_premium_4: {
+                key: 'arena_sport_premium_4',
+                name: 'Arena Sport Premium 4',
+                src: 'https://bdixtv24.com/tv2.php?id=https://webtvstream.bhtelecom.ba/hls15/as_premium4.mpd?n=browsernull-cdn.sam.net?%7CdrmScheme=clearkey&drmLicense=c18b6aa739be4c0b774605fcfb5d6b68:e41c3a6f7532b2e3a828d9580124c89d',
+                tag: 'iFrame DRM'
+            },
+            arena_sport_premium_5: {
+                key: 'arena_sport_premium_5',
+                name: 'Arena Sport Premium 5',
+                src: 'https://bdixtv24.com/tv2.php?id=https://webtvstream.bhtelecom.ba/hls15/as_premium5.mpd?n=browsernull-cdn.sam.net?%7CdrmScheme=clearkey&drmLicense=c18b6aa739be4c0b774605fcfb5d6b68:e41c3a6f7532b2e3a828d9580124c89d',
+                tag: 'iFrame DRM'
+            },
+            arena_sport_7: {
+                key: 'arena_sport_7',
+                name: 'Arena Sport 7',
+                src: 'https://bdixtv24.com/tv2.php?id=https://webtvstream.bhtelecom.ba/hls10/arena7.mpd?n=browsernull-cdn.sam.net?%7CdrmScheme=clearkey&drmLicense=c18b6aa739be4c0b774605fcfb5d6b68:e41c3a6f7532b2e3a828d9580124c89d',
+                tag: 'iFrame DRM'
             }
         };
 
@@ -722,220 +1085,320 @@
         });
 
         /**
-         * Maps schedule channel names to matching master channel keys.
+         * Maps schedule broadcaster labels to matching master channel keys.
          */
         const scheduleNameToChannelKeys = {
-            'NBC Universo': ['nbc_universo'],
-            'beIN Sports 2 France': ['bein_sports_2_france'],
-            'IRIB Varzesh': ['irib_varzesh'],
-            'beIN Sports MAX 5 France': ['bein_sports_5_max_france'],
-            'Telemundo': ['telemundo'],
-            'beIN Sports MAX 4 France': ['bein_sports_4_max_france'],
             'Sport TV Belarus': ['sport_tv_belarus'],
+            'Prima Sport 5': ['prima_sport_5'],
+            'beIN Sports 3 Australia': ['bein_sports_3_australia'],
+            'NBC Universo': ['nbc_universo'],
+            'Prima Sport 3': ['prima_sport_3'],
+            'beIN Sports MAX 4 France': ['bein_sports_4_max_france'],
+            'Telemundo': ['telemundo'],
+            'beIN Sports MAX 5 France': ['bein_sports_5_max_france'],
+            'beIN Sports 2 Australia': ['bein_sports_2_australia'],
+            'Prima Sport 4': ['prima_sport_4'],
+            'Arena 4 Premium': ['arena_sport_premium_4'],
             'Prima Sport 2': ['prima_sport_2'],
-            'Match! Football 1': ['match_football_1'],
-            'TNT Sports 1': ['tnt_sports_1_s1', 'tnt_sports_1_s2', 'tnt_sports_1_s3'],
-            'ESPN Brazil': ['espn_brazil'],
+            'SPOTV Prime': ['spotv_prime_korea'],
+            'ESPN4 Brazil': ['espn4_brazil'],
             'Match TV': ['match_tv'],
-            'TNT Sports 2': ['tnt_sports_2'],
+            'Match! Football 1': ['match_football_1'],
+            'Arena 5 Premium': ['arena_sport_premium_5'],
+            'SPOTV Prime+': ['spotv_prime_plus_korea'],
+            'SPOTV Prime 2': ['spotv_prime_2_korea'],
+            'Prima Sport 1': ['prima_sport_1'],
             'TNT Sports 3': ['tnt_sports_3_s1', 'tnt_sports_3_s2'],
+            'TNT Sports 2': ['tnt_sports_2'],
+            'TNT Sports 1': ['tnt_sports_1_hls', 'tnt_sports_1_iframe_1', 'tnt_sports_1_iframe_2', 'tnt_sports_1_iframe_3'],
             'beIN SPORTS USA': ['bein_sports_usa'],
             'beIN SPORTS en Español USA': ['bein_sports_en_espanol'],
             'beIN Sports Arabia 2': ['bein_sports_2_arabia'],
-            '5Sport': ['sport_5_israel'],
-            'beIN Sports Arabia 8': ['bein_sports_8_arabia'],
-            'beIN SPORTS XTRA en Español USA': ['bein_sports_xtra_en_espanol'],
+            '5Stars': ['stars_5_israel'],
+            'beIN Sports Arabia 3': ['bein_sports_3_arabia'],
+            '5Plus': ['plus_5_israel'],
             'beIN SPORTS XTRA USA': ['bein_sports_xtra'],
-            'beIN Sports Arabia 9': ['bein_sports_9_arabia'],
-            'beIN Sports 3 France': ['bein_sports_3_france'],
-            'ESPN4 Brazil': ['espn4_brazil'],
-            'Prima Sport 3': ['prima_sport_3'],
+            'beIN Sports Arabia 7': ['bein_sports_7_arabia'],
+            'beIN Sports Arabia 5': ['bein_sports_5_arabia'],
+            'beIN SPORTS XTRA en Español USA': ['bein_sports_xtra_en_espanol'],
+            'beIN Sports Arabia 6': ['bein_sports_6_arabia'],
+            '5Max': ['max_5_israel'],
+            'beIN Sports 2 France': ['bein_sports_2_france'],
+            'Canal+ Foot France': ['canal_plus_foot_fr'],
+            '5Gold': ['gold_5_israel'],
             'beIN Sports Arabia 1': ['bein_sports_1_arabia', 'bein_sports_1_arabia_s2', 'bein_sports_1_arabia_s3'],
             'Match! Football 3': ['match_football_3'],
-            'Match! Football 2': ['match_football_2'],
+            'Arena Sport 7': ['arena_sport_7'],
             '5Live': ['live_5_israel'],
-            '5Stars': ['stars_5_israel'],
-            '5Plus': ['plus_5_israel'],
-            'Alkass One': ['alkass_1'],
-            'Alkass Seven': ['alkass_7'],
-            'Fox Sports 2 USA': ['fox_sports_2'],
-            'Alkass Eight': ['alkass_8'],
-            'Alkass Three': ['alkass_3'],
-            'Alkass Nine': ['alkass_9'],
-            "L'Equipe": ['lequipe', 'lequipe_s2', 'lequipe_s3'],
-            'Fox Sports 1 USA': ['fox_sports_1', 'fox_sports_1_s2'],
-            '5Max': ['max_5_israel'],
-            'RAI 2': ['rai_2_it'],
-            'Match Premier': ['match_premier'],
-            'Prima Sport 1': ['prima_sport_1'],
-            'A Spor': ['a_spor_tr'],
-            'ESPN2 Brazil': ['espn2_brazil'],
-            'ESPN3 Brazil': ['espn3_brazil'],
-            'Servus TV': ['servus_tv_austria'],
-            'ZDF': ['zdf_de']
+            'Fox Sports 2 USA': ['fox_sports_1'],
+            'Fox Sports 1 USA': ['fox_sports_1'],
+            'beIN Sports Arabia 8': ['bein_sports_8_arabia'],
+            '5Sport': ['sport_5_israel']
         };
 
         /**
-         * League schedule broadcast channel lists in exact requested order.
+         * Complete updated Football XTRA league fixtures & broadcasters.
          */
-        const leagueScheduleChannels = {
-            'Bundesliga': [
-                'NBC Universo', 'beIN Sports 2 France', 'IRIB Varzesh',
-                'beIN Sports MAX 5 France', 'Telemundo', 'beIN Sports MAX 4 France'
-            ],
-            'Bundesliga 2': [
-                'beIN Sports MAX 4 France', 'beIN Sports MAX 5 France'
-            ],
-            'Serie A': [
-                'NBC Universo', 'Sport TV Belarus', 'Prima Sport 2', 'Match! Football 1',
-                'IRIB Varzesh', 'TNT Sports 1', 'ESPN Brazil', 'Match TV',
-                'Telemundo', 'TNT Sports 2', 'TNT Sports 3'
-            ],
-            'Ligue 1': [
-                'beIN SPORTS USA', 'beIN SPORTS en Español USA', 'beIN Sports Arabia 2',
-                '5Sport', 'beIN Sports Arabia 8', 'beIN SPORTS XTRA en Español USA',
-                'beIN SPORTS XTRA USA', 'beIN Sports Arabia 9'
-            ],
-            'Ligue 2': [
-                'beIN Sports MAX 4 France', 'beIN Sports MAX 5 France',
-                'beIN Sports 3 France', 'beIN SPORTS XTRA USA',
-                'beIN SPORTS XTRA en Español USA', 'beIN Sports Arabia 9'
-            ],
-            'Super Lig': [
-                'beIN SPORTS USA', 'beIN SPORTS en Español USA', 'ESPN4 Brazil',
-                'beIN Sports 3 France', 'Prima Sport 3', 'beIN Sports Arabia 2',
-                'beIN Sports 2 France', 'beIN Sports Arabia 1', 'IRIB Varzesh',
-                'Match! Football 3'
-            ],
-            'Ekstraklasa': [
-                'beIN SPORTS XTRA USA', 'beIN SPORTS XTRA en Español USA'
-            ],
-            'Primeira Liga': [
-                'beIN SPORTS USA', 'beIN SPORTS en Español USA', 'ESPN Brazil',
-                'beIN Sports 2 France', 'beIN Sports 3 France', 'Match! Football 3',
-                'Match! Football 2', 'beIN Sports MAX 5 France'
-            ],
-            "Ligat Ha'Al": [
-                '5Live', '5Stars', '5Sport'
-            ],
-            'Liga Leumit': [
-                '5Plus', '5Live', '5Stars'
-            ],
-            'FIFA U-17 World Cup': [
-                'Alkass One', 'Alkass Seven', 'Fox Sports 2 USA', 'Alkass Eight',
-                'Alkass Three', 'Alkass Nine', "L'Equipe", 'Fox Sports 1 USA'
-            ],
-            'CAF Champions League': [
-                'beIN SPORTS XTRA USA', 'beIN SPORTS XTRA en Español USA',
-                'beIN Sports Arabia 1', '5Max', 'beIN SPORTS USA',
-                'beIN SPORTS en Español USA', 'beIN Sports Arabia 2'
-            ],
-            'CAF Confederation Cup': [
-                'beIN Sports Arabia 1', '5Plus'
-            ],
-            'Serie B': [
-                '5Stars'
-            ],
-            "FIFA Women's World Cup Qualifying": [
-                'RAI 2'
-            ],
-            'Russian Premier League': [
-                'Match Premier'
-            ],
-            'FNL': [
-                'Match Premier'
-            ],
-            'Cupa Romaniei': [
-                'Prima Sport 1', 'Prima Sport 2'
-            ],
-            'Turkish Cup': [
-                'A Spor'
-            ],
-            'Copa del Rey': [
-                'Match TV', 'ESPN2 Brazil', 'Match! Football 2',
-                'ESPN4 Brazil', 'Prima Sport 3'
-            ],
-            'Coppa Italia': [
-                'Match TV', 'Match! Football 1'
-            ],
-            'Brasileirão': [
-                'Match! Football 3'
-            ],
-            'CONCACAF W Championship': [
-                'ESPN4 Brazil'
-            ],
-            'DFB Pokal': [
-                'beIN Sports 2 France', 'ESPN4 Brazil', 'ESPN Brazil',
-                "L'Equipe", 'IRIB Varzesh', 'ESPN2 Brazil', 'Servus TV',
-                'ZDF', 'ESPN3 Brazil'
-            ],
-            'Liga I': [
-                'Prima Sport 1'
-            ],
-            'Liga II': [
-                'Prima Sport 1'
-            ]
-        };
+        const leaguesData = [
+            {
+                name: 'Bundesliga',
+                matches: [
+                    { date: 'Saturday, 12 December 2026', time: '03:30', fixture: 'Hamburger SV vs Schalke 04', channels: ['Sport TV Belarus', 'Prima Sport 5'] },
+                    { date: 'Saturday, 12 December 2026', time: '22:30', fixture: 'Borussia Dortmund vs Augsburg', channels: ['beIN Sports 3 Australia', 'NBC Universo', 'Prima Sport 3'] },
+                    { date: 'Sunday, 13 December 2026', time: '01:30', fixture: "Borussia M'gladbach vs Eintracht Frankfurt", channels: ['beIN Sports MAX 4 France'] },
+                    { date: 'Sunday, 13 December 2026', time: '22:30', fixture: 'Mainz 05 vs Freiburg', channels: ['NBC Universo'] },
+                    { date: 'Monday, 14 December 2026', time: '00:30', fixture: 'Hoffenheim vs Bayern München', channels: ['Telemundo', 'beIN Sports MAX 5 France', 'Prima Sport 3'] },
+                    { date: 'Monday, 14 December 2026', time: '02:30', fixture: 'Werder Bremen vs Bayer Leverkusen', channels: ['beIN Sports 2 Australia', 'Prima Sport 4'] }
+                ]
+            },
+            {
+                name: 'Bundesliga 2',
+                matches: [
+                    { date: 'Saturday, 12 December 2026', time: '01:30', fixture: 'Arminia Bielefeld vs Kaiserslautern', channels: ['beIN Sports 3 Australia'] },
+                    { date: 'Saturday, 12 December 2026', time: '01:30', fixture: 'Magdeburg vs Nürnberg', channels: ['beIN Sports 2 Australia', 'Prima Sport 3', 'Arena 4 Premium'] },
+                    { date: 'Saturday, 12 December 2026', time: '20:00', fixture: 'Hertha BSC vs Darmstadt 98', channels: ['beIN Sports 3 Australia', 'Prima Sport 2'] },
+                    { date: 'Sunday, 13 December 2026', time: '20:30', fixture: 'Greuther Fürth vs Wolfsburg', channels: ['beIN Sports MAX 4 France'] }
+                ]
+            },
+            {
+                name: 'Serie A',
+                matches: [
+                    { date: 'Saturday, 12 December 2026', time: '03:45', fixture: 'Udinese vs Frosinone', channels: ['beIN Sports 3 Australia', 'Unite8 Sports 1', 'SPOTV Prime', 'NBC Universo', 'ESPN4 Brazil', 'Prima Sport 2', 'Match TV', 'Match! Football 1', 'Arena 5 Premium'] },
+                    { date: 'Saturday, 12 December 2026', time: '22:00', fixture: 'Cagliari vs Venezia', channels: ['SPOTV Prime+', 'Prima Sport 4', 'Match! Football 1'] },
+                    { date: 'Sunday, 13 December 2026', time: '01:00', fixture: 'Lecce vs Sassuolo', channels: ['beIN Sports 3 Australia', 'SPOTV Prime 2', 'NBC Universo', 'Prima Sport 5', 'Match! Football 1'] },
+                    { date: 'Sunday, 13 December 2026', time: '03:45', fixture: 'Como vs Bologna', channels: ['beIN Sports 3 Australia', 'SPOTV Prime', 'Telemundo', 'Prima Sport 2', 'Match! Football 1'] },
+                    { date: 'Sunday, 13 December 2026', time: '19:30', fixture: 'Lazio vs Roma', channels: ['beIN Sports 3 Australia', 'SPOTV Prime 2', 'Telemundo', 'Prima Sport 1', 'TNT Sports 3', 'Match! Football 1'] },
+                    { date: 'Sunday, 13 December 2026', time: '22:00', fixture: 'Internazionale vs Torino', channels: ['beIN Sports 3 Australia', 'SPOTV Prime 2', 'Telemundo', 'Prima Sport 2', 'Match! Football 1'] },
+                    { date: 'Monday, 14 December 2026', time: '01:00', fixture: 'Parma vs Fiorentina', channels: ['beIN Sports 3 Australia', 'SPOTV Prime 2', 'Prima Sport 2'] },
+                    { date: 'Monday, 14 December 2026', time: '03:45', fixture: 'Napoli vs Milan', channels: ['beIN Sports 3 Australia', 'SPOTV Prime', 'Prima Sport 3', 'TNT Sports 2', 'Match! Football 1'] },
+                    { date: 'Tuesday, 15 December 2026', time: '01:30', fixture: 'Atalanta vs Genoa', channels: ['beIN Sports 3 Australia', 'SPOTV Prime', 'NBC Universo'] },
+                    { date: 'Tuesday, 15 December 2026', time: '03:45', fixture: 'Juventus vs Monza', channels: ['beIN Sports 3 Australia', 'SPOTV Prime'] },
+                    { date: 'Saturday, 19 December 2026', time: '03:45', fixture: 'Lecce vs Internazionale', channels: ['TNT Sports 3'] },
+                    { date: 'Monday, 21 December 2026', time: '03:45', fixture: 'Atalanta vs Napoli', channels: ['TNT Sports 1'] },
+                    { date: 'Monday, 4 January 2027', time: '03:45', fixture: 'Bologna vs Juventus', channels: ['TNT Sports 1'] },
+                    { date: 'Wednesday, 6 January 2027', time: '19:30', fixture: 'Juventus vs Torino', channels: ['TNT Sports 1'] },
+                    { date: 'Thursday, 7 January 2027', time: '01:00', fixture: 'Atalanta vs Como', channels: ['TNT Sports 1'] }
+                ]
+            },
+            {
+                name: 'Ligue 1',
+                matches: [
+                    { date: 'Saturday, 12 December 2026', time: '03:45', fixture: 'Auxerre vs Toulouse', channels: ['beIN SPORTS USA', 'beIN SPORTS en Español USA', 'beIN Sports Arabia 2', '5Stars'] },
+                    { date: 'Sunday, 13 December 2026', time: '00:15', fixture: 'PSG vs Paris', channels: ['beIN SPORTS USA', 'beIN SPORTS en Español USA', 'beIN Sports Arabia 3', '5Plus'] },
+                    { date: 'Sunday, 13 December 2026', time: '03:45', fixture: 'Angers SCO vs Strasbourg', channels: ['beIN SPORTS XTRA USA', 'beIN Sports Arabia 7'] },
+                    { date: 'Sunday, 13 December 2026', time: '03:45', fixture: 'Brest vs Troyes', channels: ['beIN Sports Arabia 5'] },
+                    { date: 'Sunday, 13 December 2026', time: '03:45', fixture: 'Le Havre vs Le Mans', channels: ['beIN SPORTS XTRA en Español USA', 'beIN Sports Arabia 6'] },
+                    { date: 'Sunday, 13 December 2026', time: '03:45', fixture: 'Nice vs Lens', channels: ['beIN SPORTS USA', 'beIN SPORTS en Español USA', 'beIN Sports Arabia 3', '5Max'] },
+                    { date: 'Sunday, 13 December 2026', time: '22:00', fixture: 'Lorient vs Lille', channels: ['beIN SPORTS USA', 'beIN SPORTS en Español USA'] },
+                    { date: 'Monday, 14 December 2026', time: '00:15', fixture: 'Rennes vs Monaco', channels: ['beIN SPORTS en Español USA'] },
+                    { date: 'Monday, 14 December 2026', time: '03:45', fixture: 'Olympique Lyonnais vs Olympique Marseille', channels: ['beIN SPORTS USA', 'beIN SPORTS en Español USA'] }
+                ]
+            },
+            {
+                name: 'Ligue 2',
+                matches: [
+                    { date: 'Saturday, 12 December 2026', time: '03:00', fixture: 'Guingamp vs Dijon', channels: ['beIN Sports MAX 4 France'] },
+                    { date: 'Saturday, 12 December 2026', time: '03:00', fixture: 'Nancy vs Clermont', channels: ['beIN Sports MAX 5 France'] },
+                    { date: 'Saturday, 12 December 2026', time: '21:00', fixture: 'Pau vs Saint-Étienne', channels: ['beIN SPORTS USA', 'beIN SPORTS en Español USA', 'beIN Sports 2 France', 'beIN Sports Arabia 6', '5Plus'] },
+                    { date: 'Saturday, 12 December 2026', time: '21:00', fixture: 'Red Star vs Grenoble Foot 38', channels: ['beIN Sports MAX 4 France'] },
+                    { date: 'Sunday, 13 December 2026', time: '03:00', fixture: 'Metz vs Reims', channels: ['beIN Sports 2 France'] },
+                    { date: 'Tuesday, 15 December 2026', time: '03:45', fixture: 'Sochaux vs Montpellier', channels: ['beIN SPORTS XTRA USA', 'beIN SPORTS XTRA en Español USA'] }
+                ]
+            },
+            {
+                name: 'Première Ligue',
+                matches: [
+                    { date: 'Saturday, 12 December 2026', time: '04:00', fixture: 'Paris FC vs Olympique Marseille', channels: ['Canal+ Foot France', '5Max'] },
+                    { date: 'Sunday, 13 December 2026', time: '04:00', fixture: 'Nantes vs OL Lyonnes', channels: ['Canal+ Foot France', '5Gold'] }
+                ]
+            },
+            {
+                name: 'Super Lig',
+                matches: [
+                    { date: 'Saturday, 12 December 2026', time: '01:00', fixture: 'Çorum Belediyespor vs Amed SK', channels: ['Prima Sport 5', 'beIN Sports Arabia 1', 'Match! Football 3', 'Arena 5 Premium'] },
+                    { date: 'Sunday, 13 December 2026', time: '00:00', fixture: 'Eyüpspor vs Galatasaray', channels: ['beIN Sports 2 France', 'Prima Sport 4', 'Match! Football 3', 'Arena Sport 7'] },
+                    { date: 'Monday, 14 December 2026', time: '00:00', fixture: 'Fenerbahçe vs Trabzonspor', channels: ['beIN SPORTS USA', 'beIN SPORTS en Español USA', 'beIN Sports MAX 4 France', 'Prima Sport 5', 'Match! Football 1'] },
+                    { date: 'Tuesday, 15 December 2026', time: '01:00', fixture: 'Gaziantep FK vs Beşiktaş', channels: ['beIN SPORTS USA', 'beIN SPORTS en Español USA', 'beIN Sports 2 Australia'] },
+                    { date: 'Saturday, 19 December 2026', time: '01:00', fixture: 'Kasımpaşa vs Fenerbahçe', channels: ['beIN SPORTS USA', 'beIN SPORTS en Español USA'] }
+                ]
+            },
+            {
+                name: 'Ekstraklasa',
+                matches: [
+                    { date: 'Saturday, 12 December 2026', time: '01:00', fixture: 'Wisła Płock vs Raków Częstochowa', channels: ['beIN SPORTS USA', 'beIN SPORTS en Español USA'] }
+                ]
+            },
+            {
+                name: 'Primeira Liga',
+                matches: [
+                    { date: 'Sunday, 13 December 2026', time: '04:30', fixture: 'Gil Vicente vs Sporting CP', channels: ['beIN Sports MAX 4 France', 'Match! Football 3'] },
+                    { date: 'Monday, 14 December 2026', time: '04:30', fixture: 'Porto vs Estrela', channels: ['beIN Sports 2 France', 'Match! Football 3'] },
+                    { date: 'Tuesday, 15 December 2026', time: '04:15', fixture: 'Benfica vs Sporting Braga', channels: ['beIN SPORTS USA', 'beIN SPORTS en Español USA', 'beIN Sports 2 France'] }
+                ]
+            },
+            {
+                name: 'Eredivisie',
+                matches: [
+                    { date: 'Sunday, 13 December 2026', time: '19:15', fixture: 'PSV vs Telstar', channels: ['Prima Sport 2'] }
+                ]
+            },
+            {
+                name: "Ligat Ha'Al",
+                matches: [
+                    { date: 'Sunday, 13 December 2026', time: '00:00', fixture: 'Ironi Kiryat Shmona vs Maccabi Petah Tikva', channels: ['5Live'] }
+                ]
+            },
+            {
+                name: 'Liga Leumit',
+                matches: [
+                    { date: 'Friday, 11 December 2026', time: '21:00', fixture: 'Ashdod vs Hapoel Afula', channels: ['5Max'] },
+                    { date: 'Friday, 11 December 2026', time: '21:00', fixture: 'Kiryat Yam SC vs Maccabi Kabilio Jaffa', channels: ['5Stars'] }
+                ]
+            },
+            {
+                name: 'FIFA U-17 World Cup',
+                matches: [
+                    { date: 'Thursday, 10 December 2026', time: '21:30', fixture: 'FIFA U17 WC: Semi Final 1', channels: ['Fox Sports 2 USA', 'Match! Football 3'] },
+                    { date: 'Friday, 11 December 2026', time: '00:00', fixture: 'FIFA U17 WC: Semi Final 2', channels: ['Match! Football 3'] },
+                    { date: 'Sunday, 13 December 2026', time: '20:30', fixture: 'FIFA U17 WC: Third Place Match', channels: ['Fox Sports 2 USA'] },
+                    { date: 'Monday, 14 December 2026', time: '00:00', fixture: 'FIFA U17 WC: Final', channels: ['Fox Sports 1 USA', 'Match! Football 3'] }
+                ]
+            },
+            {
+                name: 'FIFA Intercontinental Cup',
+                matches: [
+                    { date: 'Thursday, 10 December 2026', time: '01:00', fixture: 'Palmeiras vs Toluca', channels: ['Alwan Arriyadiya 8', 'beIN SPORTS USA', 'beIN SPORTS en Español USA', 'beIN Sports 3 Australia', 'beIN Sports 2 France', 'beIN Sports Arabia 2'] },
+                    { date: 'Sunday, 13 December 2026', time: '01:00', fixture: 'TBD vs Mamelodi Sundowns', channels: ['beIN Sports Arabia 2'] },
+                    { date: 'Thursday, 17 December 2026', time: '00:00', fixture: 'PSG vs TBD', channels: ['beIN SPORTS USA', 'beIN SPORTS en Español USA'] }
+                ]
+            },
+            {
+                name: 'CAF Confederation Cup',
+                matches: [
+                    { date: 'Sunday, 13 December 2026', time: '03:00', fixture: 'CR Belouizdad vs Red Arrows', channels: ['beIN Sports Arabia 8'] }
+                ]
+            },
+            {
+                name: 'Serie B',
+                matches: [
+                    { date: 'Thursday, 10 December 2026', time: '03:00', fixture: 'Palermo vs Cremonese', channels: ['5Gold'] },
+                    { date: 'Saturday, 12 December 2026', time: '22:00', fixture: 'Pisa vs Ascoli', channels: ['5Sport', 'Arena Sport 7'] },
+                    { date: 'Sunday, 13 December 2026', time: '00:15', fixture: 'Cesena vs Palermo', channels: ['5Stars'] }
+                ]
+            },
+            {
+                name: 'Taça de Portugal',
+                matches: [
+                    { date: 'Thursday, 17 December 2026', time: '04:45', fixture: 'Sporting CP vs Atlético CP', channels: ['beIN SPORTS USA'] },
+                    { date: 'Friday, 18 December 2026', time: '03:00', fixture: 'União de Leiria vs Porto', channels: ['beIN SPORTS USA'] }
+                ]
+            },
+            {
+                name: 'Supercopa de España',
+                matches: [
+                    { date: 'Wednesday, 3 February 2027', time: '03:00', fixture: 'Barcelona vs Atlético Madrid', channels: ['HT Spor'] }
+                ]
+            },
+            {
+                name: 'Supercoppa Italiana',
+                matches: [
+                    { date: 'Wednesday, 23 December 2026', time: '04:00', fixture: 'Internazionale vs Lazio', channels: ['MBC Action'] }
+                ]
+            },
+            {
+                name: 'Segunda Division',
+                matches: [
+                    { date: 'Thursday, 10 December 2026', time: '04:00', fixture: 'CD Castellon vs Eibar', channels: ['Match! Football 3'] },
+                    { date: 'Saturday, 12 December 2026', time: '03:30', fixture: 'Almería vs Albacete', channels: ['beIN Sports Arabia 3', 'Match! Football 3'] }
+                ]
+            },
+            {
+                name: 'Liga MX Femenil',
+                matches: [
+                    { date: 'Thursday, 10 December 2026', time: '10:07', fixture: 'Guadalajara vs Monterrey', channels: ['NBC Universo'] }
+                ]
+            },
+            {
+                name: 'Liga I',
+                matches: [
+                    { date: 'Saturday, 12 December 2026', time: '02:00', fixture: 'Universitatea Cluj vs CFR Cluj', channels: ['Prima Sport 1'] },
+                    { date: 'Saturday, 12 December 2026', time: '20:30', fixture: 'Csikszereda vs Farul Constanța', channels: ['Prima Sport 1'] },
+                    { date: 'Sunday, 13 December 2026', time: '02:00', fixture: 'FCSB vs Sepsi', channels: ['Prima Sport 1'] },
+                    { date: 'Sunday, 13 December 2026', time: '23:45', fixture: 'Voluntari vs Dinamo Bucureşti', channels: ['Prima Sport 1'] },
+                    { date: 'Monday, 14 December 2026', time: '02:30', fixture: 'Rapid Bucureşti vs UTA Arad', channels: ['Prima Sport 1'] }
+                ]
+            },
+            {
+                name: 'Liga II',
+                matches: [
+                    { date: 'Friday, 11 December 2026', time: '23:00', fixture: 'CS Dinamo București vs Cetatea Suceava', channels: ['Prima Sport 1'] },
+                    { date: 'Saturday, 12 December 2026', time: '18:00', fixture: 'Metalul Buzău vs AFCM Reşiţa', channels: ['Prima Sport 1'] },
+                    { date: 'Sunday, 13 December 2026', time: '17:00', fixture: 'ASU Poli Timişoara vs Slatina', channels: ['Prima Sport 1'] },
+                    { date: 'Sunday, 13 December 2026', time: '21:30', fixture: 'Afumaţi vs Bihor Oradea', channels: ['Prima Sport 1'] }
+                ]
+            }
+        ];
 
         /**
-         * Resolves a list of schedule channel names into deduplicated channel objects.
+         * Resolves deduplicated channel objects for a given league from all its scheduled matches.
          */
-        function resolveChannelsFromScheduleNames(scheduleNames) {
+        function resolveChannelsForLeague(leagueObj) {
             const seenKeys = new Set();
             const resolved = [];
 
-            scheduleNames.forEach(schedName => {
-                const mappedKeys = scheduleNameToChannelKeys[schedName] || [];
-                mappedKeys.forEach(key => {
-                    if (!seenKeys.has(key) && masterChannels[key]) {
-                        seenKeys.add(key);
-                        resolved.push(masterChannels[key]);
-                    }
+            leagueObj.matches.forEach(match => {
+                match.channels.forEach(schedName => {
+                    const mappedKeys = scheduleNameToChannelKeys[schedName] || [];
+                    mappedKeys.forEach(key => {
+                        if (!seenKeys.has(key) && masterChannels[key]) {
+                            seenKeys.add(key);
+                            resolved.push(masterChannels[key]);
+                        }
+                    });
                 });
             });
 
             return resolved;
         }
 
-        // Build dropdown category data structure: ALL CHANNELS first, then each league
+        // Build dropdown category data structure: ALL CHANNELS first, then each league with available streams
         const dropdownCategories = [];
 
-        // 1. ALL CHANNELS category (all unique channels from master list)
+        // 1. ALL CHANNELS category
         const allUniqueChannels = Object.values(masterChannels);
         dropdownCategories.push({
             id: 'cat-all-channels',
             title: 'ALL CHANNELS',
             isPrimary: true,
-            channels: allUniqueChannels
+            channels: allUniqueChannels,
+            leagueObj: null
         });
 
-        // 2. League categories in exact requested order
-        Object.keys(leagueScheduleChannels).forEach((leagueName, index) => {
-            const leagueChannels = resolveChannelsFromScheduleNames(leagueScheduleChannels[leagueName]);
-            if (leagueChannels.length > 0) {
-                dropdownCategories.push({
-                    id: `cat-league-${index}`,
-                    title: leagueName,
-                    isPrimary: false,
-                    channels: leagueChannels
-                });
-            }
+        // 2. League categories in exact Football XTRA order
+        leaguesData.forEach((leagueObj, index) => {
+            const leagueChannels = resolveChannelsForLeague(leagueObj);
+            dropdownCategories.push({
+                id: `cat-league-${index}`,
+                title: leagueObj.name,
+                isPrimary: false,
+                channels: leagueChannels,
+                leagueObj: leagueObj
+            });
         });
 
         let currentActiveStream = null;
         let vjsPlayer = null;
-        let activeStreamInstanceId = null;
+        let selectedLeagueIndex = null;
 
         /**
          * Renders collapsible dropdown accordions in the sidebar.
-         * All dropdowns start collapsed by default.
          */
         function renderSidebarDropdowns() {
             try {
                 const container = document.getElementById('sidebarContent');
                 if (!container) return;
 
-                container.innerHTML = dropdownCategories.map(cat => {
+                container.innerHTML = dropdownCategories.map((cat, catIdx) => {
                     const headerStyle = cat.isPrimary
                         ? 'bg-gradient-to-r from-cyan-950/80 to-brand-card border-cyan-500/40 text-cyan-300'
                         : 'bg-brand-card hover:bg-brand-hover border-brand-border text-gray-200';
@@ -944,26 +1407,52 @@
                         ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30'
                         : 'bg-gray-800/90 text-gray-400 border-gray-700';
 
-                    const channelButtonsHtml = cat.channels.map((ch, idx) => {
-                        const uniqueDomId = `${cat.id}-ch-${ch.key}-${idx}`;
-                        return `
-                            <button id="btn-${uniqueDomId}"
-                                data-channel-name="${ch.name.toLowerCase()}"
-                                onclick="playStream('${cat.id}', '${ch.key}', '${uniqueDomId}')"
-                                class="channel-btn w-full px-3 py-2 rounded-lg bg-brand-dark/70 hover:bg-brand-hover border border-brand-border/80 hover:border-cyan-500/40 transition flex items-center justify-between text-left group">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <i class="${ch.type === 'm3u8' ? 'fa-solid fa-play text-cyan-400' : 'fa-solid fa-tv text-amber-400'} text-xs shrink-0"></i>
-                                    <span class="text-xs font-semibold text-gray-200 truncate group-hover:text-white">${ch.name}</span>
-                                </div>
-                                <span class="type-badge text-[9px] uppercase px-1.5 py-0.5 rounded bg-gray-800 text-gray-400 border border-gray-700 font-mono shrink-0">${ch.type}</span>
-                            </button>
+                    const leagueIndexAttr = cat.leagueObj ? (catIdx - 1) : -1;
+
+                    let channelButtonsHtml = '';
+                    if (cat.channels.length > 0) {
+                        channelButtonsHtml = cat.channels.map((ch, idx) => {
+                            const uniqueDomId = `${cat.id}-ch-${ch.key}-${idx}`;
+                            const iconHtml = ch.type === 'm3u8'
+                                ? '<i class="fa-solid fa-play text-cyan-400 text-xs shrink-0"></i>'
+                                : '<i class="fa-solid fa-window-maximize text-amber-400 text-xs shrink-0"></i>';
+                            const badgeColor = ch.type === 'm3u8'
+                                ? 'bg-cyan-950/70 text-cyan-300 border-cyan-800/60'
+                                : 'bg-amber-950/70 text-amber-300 border-amber-800/60';
+
+                            return `
+                                <button id="btn-${uniqueDomId}"
+                                    data-channel-name="${ch.name.toLowerCase()}"
+                                    onclick="playStream('${cat.id}', '${ch.key}', '${uniqueDomId}', ${leagueIndexAttr})"
+                                    class="channel-btn w-full px-3 py-2 rounded-lg bg-brand-dark/70 hover:bg-brand-hover border border-brand-border/80 hover:border-cyan-500/40 transition flex items-center justify-between text-left group">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        ${iconHtml}
+                                        <span class="text-xs font-semibold text-gray-200 truncate group-hover:text-white">${ch.name}</span>
+                                    </div>
+                                    <span class="type-badge text-[9px] uppercase px-1.5 py-0.5 rounded border font-mono shrink-0 ${badgeColor}">${ch.type}</span>
+                                </button>
+                            `;
+                        }).join('');
+                    } else {
+                        channelButtonsHtml = `
+                            <div class="px-3 py-2 text-[11px] text-gray-400 italic">
+                                Broadcaster link not in current feed list. Click header to view match schedule.
+                            </div>
                         `;
-                    }).join('');
+                    }
+
+                    // Build searchable keyword string including match fixtures for this league
+                    const fixtureSearchTerms = cat.leagueObj
+                        ? cat.leagueObj.matches.map(m => `${m.fixture} ${m.channels.join(' ')}`).join(' ').toLowerCase()
+                        : '';
 
                     return `
-                        <div class="dropdown-category rounded-xl border border-brand-border/70 bg-brand-card/30 overflow-hidden" data-category-id="${cat.id}" data-category-title="${cat.title.toLowerCase()}">
+                        <div class="dropdown-category rounded-xl border border-brand-border/70 bg-brand-card/30 overflow-hidden"
+                            data-category-id="${cat.id}"
+                            data-category-title="${cat.title.toLowerCase()}"
+                            data-fixture-terms="${fixtureSearchTerms.replace(/"/g, '&quot;')}">
                             <button type="button"
-                                onclick="toggleDropdown('${cat.id}')"
+                                onclick="handleCategoryClick('${cat.id}', ${leagueIndexAttr})"
                                 aria-expanded="false"
                                 aria-controls="panel-${cat.id}"
                                 class="dropdown-header w-full px-3 py-2.5 border-b border-transparent flex items-center justify-between text-left transition ${headerStyle}">
@@ -985,9 +1474,92 @@
         }
 
         /**
+         * Handles clicking a category accordion header: toggles dropdown and displays its fixtures if it is a league.
+         */
+        function handleCategoryClick(categoryId, leagueIndex) {
+            toggleDropdown(categoryId);
+            if (leagueIndex >= 0 && leaguesData[leagueIndex]) {
+                renderLeagueSchedule(leagueIndex);
+            }
+        }
+
+        /**
+         * Renders the fixture schedule & clickable broadcaster pills for a specific league.
+         */
+        function renderLeagueSchedule(leagueIndex) {
+            try {
+                const league = leaguesData[leagueIndex];
+                if (!league) return;
+                selectedLeagueIndex = leagueIndex;
+
+                const titleEl = document.getElementById('scheduleLeagueTitle');
+                const countEl = document.getElementById('scheduleMatchCount');
+                const bodyEl = document.getElementById('leagueScheduleBody');
+
+                titleEl.textContent = `${league.name} — Match Schedule`;
+                countEl.textContent = `${league.matches.length} Fixture${league.matches.length > 1 ? 's' : ''}`;
+
+                // Group matches by date
+                const groupedByDate = {};
+                league.matches.forEach(m => {
+                    if (!groupedByDate[m.date]) groupedByDate[m.date] = [];
+                    groupedByDate[m.date].push(m);
+                });
+
+                bodyEl.innerHTML = Object.keys(groupedByDate).map(dateStr => {
+                    const rowsHtml = groupedByDate[dateStr].map(match => {
+                        const pillsHtml = match.channels.map(chLabel => {
+                            const mappedKeys = scheduleNameToChannelKeys[chLabel] || [];
+                            const availableKey = mappedKeys.find(k => masterChannels[k]);
+                            if (availableKey) {
+                                return `
+                                    <button type="button"
+                                        onclick="playStream('cat-league-${leagueIndex}', '${availableKey}', 'sched-${availableKey}', ${leagueIndex})"
+                                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 font-semibold text-[11px] transition">
+                                        <i class="fa-solid fa-play text-[9px]"></i> ${chLabel}
+                                    </button>
+                                `;
+                            }
+                            return `
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-gray-800/80 border border-gray-700 text-gray-400 text-[11px]">
+                                    ${chLabel}
+                                </span>
+                            `;
+                        }).join(' ');
+
+                        return `
+                            <div class="p-2.5 rounded-xl bg-brand-dark/80 border border-brand-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono font-bold text-[11px] shrink-0">
+                                        ${match.time}
+                                    </span>
+                                    <span class="font-bold text-gray-100 text-xs sm:text-sm">${match.fixture}</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    ${pillsHtml}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="space-y-1.5">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400 px-1">
+                                ${dateStr}
+                            </div>
+                            <div class="space-y-1.5">
+                                ${rowsHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error('Error rendering league schedule:', err);
+            }
+        }
+
+        /**
          * Expands or collapses a specific dropdown category panel.
-         * @param {string} categoryId
-         * @param {boolean|undefined} forceOpen - If boolean, forces open/closed state; if undefined, toggles.
          */
         function toggleDropdown(categoryId, forceOpen) {
             try {
@@ -1033,15 +1605,18 @@
         }
 
         /**
-         * Plays the selected channel in Video.js (.m3u8) or iframe (embed/proxy/other).
+         * Plays the selected channel in Video.js (.m3u8) or iframe (embed/DRM/iFrame Live).
          */
-        function playStream(categoryId, channelKey, uniqueDomId) {
+        function playStream(categoryId, channelKey, uniqueDomId, leagueIndex = -1) {
             try {
                 const channel = masterChannels[channelKey];
                 if (!channel) return;
 
-                currentActiveStream = { categoryId, channelKey, uniqueDomId };
-                activeStreamInstanceId = uniqueDomId;
+                currentActiveStream = { categoryId, channelKey, uniqueDomId, leagueIndex };
+
+                if (typeof leagueIndex === 'number' && leagueIndex >= 0 && leaguesData[leagueIndex]) {
+                    renderLeagueSchedule(leagueIndex);
+                }
 
                 const titleEl = document.getElementById('currentChannelTitle');
                 const badgeEl = document.getElementById('channelBadge');
@@ -1050,6 +1625,7 @@
                 const iframeVideo = document.getElementById('iframePlayer');
 
                 titleEl.innerHTML = `<i class="fa-solid fa-circle-play text-emerald-400"></i> ${channel.name} <span class="text-xs text-gray-400 font-normal">(${channel.tag})</span>`;
+                badgeEl.textContent = channel.type === 'm3u8' ? 'HLS LIVE' : 'IFRAME LIVE';
                 badgeEl.classList.remove('hidden');
                 placeholderEl.classList.add('hidden');
 
@@ -1062,6 +1638,8 @@
                     activeBtn.classList.add('border-cyan-500', 'bg-cyan-950/40', 'text-cyan-300');
                 }
 
+                const finalUrl = channel.src;
+
                 if (channel.type === 'm3u8') {
                     iframeVideo.classList.add('hidden');
                     iframeVideo.src = '';
@@ -1071,7 +1649,7 @@
 
                     if (vjsPlayer) {
                         vjsPlayer.src({
-                            src: channel.src,
+                            src: finalUrl,
                             type: 'application/x-mpegURL'
                         });
                         const playPromise = vjsPlayer.play();
@@ -1085,11 +1663,14 @@
                     }
                     vjsWrapper.classList.add('hidden');
                     iframeVideo.classList.remove('hidden');
-                    iframeVideo.src = channel.src;
+                    iframeVideo.src = finalUrl;
                 }
 
                 if (window.innerWidth < 1024) {
-                    toggleSidebar();
+                    const sidebar = document.getElementById('sidebar');
+                    if (!sidebar.classList.contains('-translate-x-full')) {
+                        toggleSidebar();
+                    }
                 }
             } catch (err) {
                 console.error('Error playing stream:', err);
@@ -1104,7 +1685,8 @@
                 playStream(
                     currentActiveStream.categoryId,
                     currentActiveStream.channelKey,
-                    currentActiveStream.uniqueDomId
+                    currentActiveStream.uniqueDomId,
+                    currentActiveStream.leagueIndex
                 );
             }
         }
@@ -1138,8 +1720,7 @@
         }
 
         /**
-         * Filters channels across dropdown categories and auto-expands matching categories while searching.
-         * Restores collapsed default state when the search input is cleared.
+         * Filters channels and leagues across dropdown categories.
          */
         function filterChannels() {
             try {
@@ -1161,13 +1742,14 @@
                 categories.forEach(catEl => {
                     const catId = catEl.getAttribute('data-category-id');
                     const catTitle = (catEl.getAttribute('data-category-title') || '').toLowerCase();
-                    const categoryMatches = catTitle.includes(query);
+                    const fixtureTerms = (catEl.getAttribute('data-fixture-terms') || '').toLowerCase();
+                    const categoryOrFixtureMatches = catTitle.includes(query) || fixtureTerms.includes(query);
                     const buttons = catEl.querySelectorAll('.channel-btn');
                     let visibleCount = 0;
 
                     buttons.forEach(btn => {
                         const chName = (btn.getAttribute('data-channel-name') || btn.textContent).toLowerCase();
-                        if (categoryMatches || chName.includes(query)) {
+                        if (categoryOrFixtureMatches || chName.includes(query)) {
                             btn.style.display = 'flex';
                             visibleCount++;
                         } else {
@@ -1175,7 +1757,7 @@
                         }
                     });
 
-                    if (visibleCount > 0) {
+                    if (visibleCount > 0 || categoryOrFixtureMatches) {
                         catEl.style.display = '';
                         toggleDropdown(catId, true);
                     } else {
@@ -1200,6 +1782,8 @@
 
         window.onload = function() {
             renderSidebarDropdowns();
+            // Load Bundesliga schedule preview by default
+            renderLeagueSchedule(0);
         };
     </script>
 </body>
